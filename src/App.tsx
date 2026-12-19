@@ -1,10 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, Mail, Pause, Play, PlayCircle, RotateCcw, Sparkles } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowDown, Pause, Play, PlayCircle, RotateCcw, Sparkles } from 'lucide-react';
+import { Chapter01Opening } from './chapters/Chapter01Opening';
+import { Chapter02Letter } from './chapters/Chapter02Letter';
+import { Chapter03Memories } from './chapters/Chapter03Memories';
+import { Chapter04LoveNotes } from './chapters/Chapter04LoveNotes';
 import { StoryDock } from './components/controls/StoryDock';
+import { CinematicPetalCanvas } from './components/motion/CinematicPetalCanvas';
 import { FloatingChapterNav } from './components/navigation/FloatingChapterNav';
 import { ReadingProgressBar } from './components/navigation/ReadingProgressBar';
 import { STORY_CONTENT } from './content/storyContent';
 import { useStoryController } from './hooks/useStoryController';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const FALLBACK_REEL_DURATION_MS = 6000;
 
@@ -28,10 +37,14 @@ export default function App() {
   };
 
   useEffect(() => {
-    return () => clearFallbackReel();
+    const refreshId = window.setTimeout(() => ScrollTrigger.refresh(), 250);
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    return () => {
+      window.clearTimeout(refreshId);
+      clearFallbackReel();
+    };
   }, []);
 
-  // Reset local video state when user clicks Replay
   useEffect(() => {
     if (snapshot.state === 'intro') {
       clearFallbackReel();
@@ -110,7 +123,6 @@ export default function App() {
     video.controls = true;
     controller.onVideoPlay();
     void video.play().catch(() => {
-      // Fallback smoothly when /videos/our-memory.mp4 is not uploaded yet
       startFallbackReel();
     });
   };
@@ -127,114 +139,23 @@ export default function App() {
     controller.continuePastVideo();
   };
 
-  const {
-    opening,
-    openingLetter,
-    memoriesHeader,
-    loveNotesHeader,
-    galleryHeader,
-    videoMemory,
-    surprise,
-    birthdayWish,
-    finalLetter,
-  } = STORY_CONTENT;
+  const { galleryHeader, videoMemory, surprise, birthdayWish, finalLetter } = STORY_CONTENT;
 
   return (
     <div className="relative bg-light-surface text-light-on-surface">
+      <CinematicPetalCanvas />
       <ReadingProgressBar />
       <FloatingChapterNav />
       <StoryDock />
 
       <main>
-        {/* CHAPTER 01: Sealed Entry (No autoplay or audio before click) */}
-        <section
-          id="chapter-01"
-          className="relative min-h-[100dvh] flex flex-col items-center justify-center px-6 pt-24 pb-24 text-center gap-5 overflow-hidden"
-        >
-          <div className="absolute inset-0 film-grain pointer-events-none" aria-hidden="true" />
-          <span className="font-label text-xs uppercase tracking-[0.2em] text-light-primary">
-            {opening.eyebrow}
-          </span>
-          <h1 className="font-display text-4xl md:text-6xl font-medium text-balance">
-            {opening.headline}
-          </h1>
-          <p className="font-body text-base md:text-lg text-light-on-surface-variant max-w-xl">
-            {opening.subheadline}
-          </p>
+        {/* CHAPTERS 01-04: Full Cinematic Scrollytelling (Phase 4A) */}
+        <Chapter01Opening />
+        <Chapter02Letter />
+        <Chapter03Memories />
+        <Chapter04LoveNotes />
 
-          <div className="w-full max-w-md rounded-2xl bg-light-surface-container-low border border-light-outline-variant p-6 shadow-md flex flex-col items-center gap-3">
-            <div className="w-14 h-14 rounded-full bg-light-secondary-container border-2 border-soft-gold flex items-center justify-center">
-              <span className="font-script text-xl text-light-primary">{openingLetter.sealText}</span>
-            </div>
-            <p className="font-title text-xl">{opening.envelopeTitle}</p>
-            <p className="font-body text-sm text-light-on-surface-variant leading-relaxed">
-              {opening.envelopeNote}
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => controller.openMyLetter()}
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-light-primary text-light-on-primary font-label text-xs font-semibold uppercase tracking-[0.18em] shadow-md hover:scale-[1.03] active:scale-[0.98] transition-transform cursor-pointer"
-            >
-              <Mail className="w-4 h-4" aria-hidden="true" />
-              <span>{opening.primaryCta}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => controller.startManualBrowse()}
-              className="font-label text-xs uppercase tracking-widest text-light-on-surface-variant hover:text-light-primary transition-colors cursor-pointer"
-            >
-              {opening.secondaryCta}
-            </button>
-          </div>
-        </section>
-
-        {/* CHAPTER 02 */}
-        <section
-          id="chapter-02"
-          className="min-h-[100dvh] flex flex-col items-center justify-center px-6 py-24 bg-light-surface-container-low border-t border-light-outline-variant/50 text-center gap-4"
-        >
-          <span className="font-label text-xs uppercase tracking-[0.2em] text-light-primary">
-            {openingLetter.eyebrow}
-          </span>
-          <h2 className="font-display text-3xl md:text-5xl">{openingLetter.title}</h2>
-          <p className="font-headline text-xl italic max-w-xl">{openingLetter.quote}</p>
-          <p className="font-body text-sm text-light-on-surface-variant max-w-lg">
-            (Phase 3 Core Engine Test Anchor — animasi 3D amplop masuk di Phase 4A)
-          </p>
-        </section>
-
-        {/* CHAPTER 03 */}
-        <section
-          id="chapter-03"
-          className="min-h-[100dvh] flex flex-col items-center justify-center px-6 py-24 bg-light-surface border-t border-light-outline-variant/40 text-center gap-4"
-        >
-          <span className="font-label text-xs uppercase tracking-[0.2em] text-light-primary">
-            {memoriesHeader.eyebrow}
-          </span>
-          <h2 className="font-display text-3xl md:text-5xl max-w-2xl">{memoriesHeader.title}</h2>
-          <p className="font-body text-base text-light-on-surface-variant max-w-xl">
-            {memoriesHeader.subtitle}
-          </p>
-        </section>
-
-        {/* CHAPTER 04 */}
-        <section
-          id="chapter-04"
-          className="min-h-[100dvh] flex flex-col items-center justify-center px-6 py-24 bg-light-surface-container-low border-t border-light-outline-variant/40 text-center gap-4"
-        >
-          <span className="font-label text-xs uppercase tracking-[0.2em] text-light-primary">
-            {loveNotesHeader.eyebrow}
-          </span>
-          <h2 className="font-display text-3xl md:text-5xl max-w-2xl">{loveNotesHeader.title}</h2>
-          <p className="font-body text-base text-light-on-surface-variant max-w-xl">
-            {loveNotesHeader.subtitle}
-          </p>
-        </section>
-
-        {/* CHAPTER 05 */}
+        {/* CHAPTER 05-08: Anchors awaiting Phase 4B cinematic polish */}
         <section
           id="chapter-05"
           className="min-h-[100dvh] flex flex-col items-center justify-center px-6 py-24 bg-light-surface border-t border-light-outline-variant/40 text-center gap-4"
@@ -243,9 +164,11 @@ export default function App() {
             {galleryHeader.eyebrow}
           </span>
           <h2 className="font-display text-3xl md:text-5xl max-w-2xl">{galleryHeader.title}</h2>
+          <p className="font-body text-sm text-light-on-surface-variant">
+            (Cinematic Horizontal Gallery & Lightbox Swipe masuk di Phase 4B)
+          </p>
         </section>
 
-        {/* CHAPTER 05B: VIDEO MEMORY (Event-Driven Pause / Play / Auto-Resume) */}
         <section
           id="chapter-05-video"
           className="min-h-[100dvh] flex flex-col items-center justify-center px-6 py-24 bg-light-surface-container-low border-t border-light-outline-variant/50 text-center gap-6"
@@ -279,7 +202,6 @@ export default function App() {
               <source src={videoMemory.videoUrl} type="video/mp4" />
             </video>
 
-            {/* Fallback Reel when /videos/our-memory.mp4 is not uploaded yet */}
             {usingFallbackReel && (
               <div className="absolute inset-0 bg-dark-surface flex flex-col items-center justify-center p-6 text-center">
                 <img
@@ -313,7 +235,6 @@ export default function App() {
               </div>
             )}
 
-            {/* Poster Overlay (Strict User-Initiated Play) */}
             {!videoStarted && !usingFallbackReel && (
               <div className="absolute inset-0 bg-dark-surface/55 flex flex-col items-center justify-center gap-4 p-6 backdrop-blur-[2px]">
                 <button
@@ -341,7 +262,6 @@ export default function App() {
           </button>
         </section>
 
-        {/* CHAPTER 06 */}
         <section
           id="chapter-06"
           className="min-h-[100dvh] flex flex-col items-center justify-center px-6 py-24 bg-light-surface-container border-t border-light-outline-variant/50 text-center gap-4"
@@ -353,7 +273,6 @@ export default function App() {
           <p className="font-script text-2xl text-light-primary">{surprise.whisper}</p>
         </section>
 
-        {/* CHAPTER 07 */}
         <section
           id="chapter-07"
           className="min-h-[100dvh] flex flex-col items-center justify-center px-6 py-24 bg-dark-surface text-dark-on-surface text-center gap-5"
@@ -368,7 +287,6 @@ export default function App() {
           </p>
         </section>
 
-        {/* CHAPTER 08 */}
         <section
           id="chapter-08"
           className="min-h-[100dvh] flex flex-col items-center justify-center px-6 pt-24 pb-32 bg-dark-surface text-dark-on-surface border-t border-dark-outline-variant/40 text-center gap-5"

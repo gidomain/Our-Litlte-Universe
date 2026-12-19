@@ -289,7 +289,7 @@ export class StoryController {
       this.delayedTimer = null;
       this.updateSnapshot({ state: 'autoplay' });
       this.startTicker();
-    }, 550);
+    }, 2200);
   }
 
   public startManualBrowse(): void {
