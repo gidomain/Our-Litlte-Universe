@@ -5,11 +5,11 @@ import type { LoveNote } from '../../types/story';
 
 interface NoteModalProps {
   note: LoveNote | null;
-  noteNumber: number;
+  noteNumber?: number;
   onClose: () => void;
 }
 
-export function NoteModal({ note, noteNumber, onClose }: NoteModalProps) {
+export function NoteModal({ note, onClose }: NoteModalProps) {
   useEffect(() => {
     if (!note) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -44,7 +44,7 @@ export function NoteModal({ note, noteNumber, onClose }: NoteModalProps) {
             <header className="flex items-start justify-between gap-4 mb-4">
               <div>
                 <span className="font-label text-[11px] font-semibold uppercase tracking-[0.22em] text-light-primary">
-                  Little Note 0{noteNumber}
+                  For Cina
                 </span>
                 <h3
                   id="note-modal-title"

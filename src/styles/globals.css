@@ -66,6 +66,20 @@
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Frameless Cinema Viewport: hide native OS scrollbar while preserving full scrolling */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 .film-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
   background-repeat: repeat;
@@ -73,7 +87,11 @@
 }
 
 .perspective-scene {
-  perspective: 1100px;
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
 }
 
 .envelope-flap {
@@ -136,4 +154,67 @@
   .wave-bar {
     animation: none !important;
   }
+}
+@keyframes textFloatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes inkShimmer {
+  0% {
+    background-position: -140% 0;
+  }
+  100% {
+    background-position: 240% 0;
+  }
+}
+
+.text-drift-gentle {
+  animation: textFloatGentle 5.6s var(--ease-cinematic) infinite;
+}
+
+.text-ink-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    currentColor 0%,
+    currentColor 38%,
+    rgba(215, 185, 130, 0.95) 50%,
+    currentColor 62%,
+    currentColor 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: inkShimmer 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-drift-gentle,
+  .text-ink-shimmer {
+    animation: none !important;
+    background-image: none !important;
+  }
+}
+.cinema-light-beam {
+  background: linear-gradient(
+    118deg,
+    transparent 15%,
+    rgba(232, 216, 188, 0.22) 38%,
+    rgba(255, 250, 240, 0.30) 48%,
+    rgba(232, 201, 199, 0.16) 58%,
+    transparent 82%
+  );
+  filter: blur(42px);
+}
+
+.cinema-vignette {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 52%,
+    rgba(33, 31, 43, 0.14) 100%
+  );
 }

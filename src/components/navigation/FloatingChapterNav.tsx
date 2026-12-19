@@ -14,15 +14,15 @@ const DESKTOP_LINKS: { id: ChapterId; label: string }[] = [
 ];
 
 const MOBILE_LINKS: { id: ChapterId; label: string }[] = [
-  { id: 'chapter-01', label: '01. Opening' },
-  { id: 'chapter-02', label: '02. Letter' },
-  { id: 'chapter-03', label: '03. Memories' },
-  { id: 'chapter-04', label: '04. Little Things' },
-  { id: 'chapter-05', label: '05. Gallery' },
-  { id: 'chapter-05-video', label: '05B. Video' },
-  { id: 'chapter-06', label: '06. Surprise' },
-  { id: 'chapter-07', label: '07. Wish' },
-  { id: 'chapter-08', label: '08. Final Letter' },
+  { id: 'chapter-01', label: 'Opening' },
+  { id: 'chapter-02', label: 'The Letter' },
+  { id: 'chapter-03', label: 'Memories' },
+  { id: 'chapter-04', label: 'Little Things' },
+  { id: 'chapter-05', label: 'Gallery' },
+  { id: 'chapter-05-video', label: 'Our Film' },
+  { id: 'chapter-06', label: 'Secret' },
+  { id: 'chapter-07', label: 'The Wish' },
+  { id: 'chapter-08', label: 'Finale' },
 ];
 
 export function FloatingChapterNav() {

@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { MailOpen, RotateCcw } from 'lucide-react';
 import { AmbientParticles } from '../components/motion/AmbientParticles';
+import { KineticText } from '../components/motion/KineticText';
 import { STORY_CONTENT } from '../content/storyContent';
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
@@ -14,11 +15,12 @@ export function Chapter02Letter() {
   const triggerRef = useRef<ScrollTrigger | null>(null);
 
   const glowRef = useRef<HTMLDivElement>(null);
+  const haloRingRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
-  const envelopeShellRef = useRef<HTMLDivElement>(null);
+  const envelopeUnitRef = useRef<HTMLDivElement>(null);
   const flapRef = useRef<HTMLDivElement>(null);
   const sealRef = useRef<HTMLDivElement>(null);
-  const peekCardRef = useRef<HTMLDivElement>(null);
+  const pullLetterRef = useRef<HTMLDivElement>(null);
   const letterSheetRef = useRef<HTMLElement>(null);
   const quoteRef = useRef<HTMLParagraphElement>(null);
   const para1Ref = useRef<HTMLParagraphElement>(null);
@@ -40,22 +42,37 @@ export function Chapter02Letter() {
         const reduceMotion = Boolean(context.conditions?.reduceMotion);
         if (reduceMotion || !pinRef.current) return;
 
+        // Initial sealed state: pullLetterRef tucked cleanly inside pocket (z-15 behind front pocket z-20 & flap z-30)
         gsap.set(glowRef.current, { scale: 0.72, opacity: 0.42 });
-        gsap.set(envelopeShellRef.current, { y: 34, scale: 0.92, opacity: 0.96 });
+        gsap.set(haloRingRef.current, { rotateX: 68, rotateZ: -12, scale: 0.85, opacity: 0.45 });
+        gsap.set(envelopeUnitRef.current, {
+          y: 22,
+          scale: 0.94,
+          opacity: 1,
+        });
         gsap.set(flapRef.current, { rotateX: 0, zIndex: 30 });
         gsap.set(sealRef.current, { scale: 1, y: 0, rotate: 0, opacity: 1 });
-        gsap.set(peekCardRef.current, { y: 120, opacity: 0 });
-        gsap.set(letterSheetRef.current, { y: 42, scale: 0.93, opacity: 0 });
+        gsap.set(pullLetterRef.current, { y: 0, scale: 0.96, opacity: 1 });
+        gsap.set(letterSheetRef.current, {
+          y: -18,
+          scale: 0.88,
+          rotateX: -14,
+          opacity: 0,
+          pointerEvents: 'none',
+          transformPerspective: 1200,
+        });
         gsap.set([quoteRef.current, para1Ref.current, para2Ref.current, signatureRef.current], {
           opacity: 0,
           y: 16,
+          rotateX: 14,
+          transformPerspective: 800,
         });
 
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: pinRef.current,
             start: 'top top',
-            end: isDesktop ? '+=235%' : '+=190%',
+            end: isDesktop ? '+=260%' : '+=210%',
             pin: true,
             pinSpacing: true,
             scrub: 0.9,
@@ -66,45 +83,70 @@ export function Chapter02Letter() {
 
         triggerRef.current = tl.scrollTrigger ?? null;
 
-        // 0.00 -> 0.14: Camera approaches sealed envelope & warm light blooms
-        tl.to(glowRef.current, { scale: 1.38, opacity: 0.92, ease: 'none', duration: 0.85 }, 0);
-        tl.to(envelopeShellRef.current, { y: 14, scale: 1, opacity: 1, ease: 'power2.out', duration: 0.14 }, 0);
+        // Stage 1 (0.00 -> 0.12): Camera glides into sealed envelope & 3D halo rotates
+        tl.to(glowRef.current, { scale: 1.42, opacity: 0.92, ease: 'none', duration: 0.88 }, 0);
+        tl.to(haloRingRef.current, { rotateX: 56, rotateZ: 28, scale: 1.25, opacity: 0.22, ease: 'none', duration: 1 }, 0);
+        tl.to(
+          envelopeUnitRef.current,
+          { y: 18, scale: 1.02, ease: 'power2.out', duration: 0.12 },
+          0
+        );
 
-        // 0.10 -> 0.28: Header lifts gently; seal lifts; 3D flap opens upward (▲)
-        tl.to(headerRef.current, { y: -22, opacity: 0.24, ease: 'power1.out', duration: 0.18 }, 0.1);
-        tl.to(sealRef.current, { scale: 1.24, y: -12, rotate: 14, opacity: 0, ease: 'power2.in', duration: 0.12 }, 0.1);
-        tl.to(flapRef.current, { rotateX: 180, ease: 'power2.inOut', duration: 0.2 }, 0.12);
+        // Stage 2 (0.09 -> 0.25): Wax seal lifts off; 3D flap opens cleanly upward (▲) and moves behind letter (z-5)
+        tl.to(
+          sealRef.current,
+          { scale: 1.22, y: -14, rotate: 14, opacity: 0, ease: 'power2.in', duration: 0.1 },
+          0.09
+        );
+        tl.to(flapRef.current, { rotateX: 180, ease: 'power2.inOut', duration: 0.17 }, 0.11);
         tl.fromTo(
           flapRef.current,
           { zIndex: 30 },
           { zIndex: 5, duration: 0.001, ease: 'steps(1)', immediateRender: false },
-          0.22
+          0.19
         );
 
-        // 0.22 -> 0.42: Inner letter slides up out of the envelope pocket mouth
-        tl.to(peekCardRef.current, { y: -64, opacity: 1, ease: 'power2.out', duration: 0.2 }, 0.22);
-
-        // 0.36 -> 0.54: Empty envelope drops & fades while full personal letter unfolds at center stage
+        // Stage 3 (0.22 -> 0.44): Letter physically slides UP out of the pocket mouth (z-15 behind front lip z-20)
         tl.to(
-          envelopeShellRef.current,
-          { y: 135, scale: 0.86, opacity: 0, ease: 'power2.inOut', duration: 0.2 },
-          0.36
+          pullLetterRef.current,
+          { y: isDesktop ? -148 : -122, scale: 1, ease: 'power2.out', duration: 0.22 },
+          0.22
+        );
+        tl.to(headerRef.current, { y: -14, opacity: 0.55, ease: 'power1.out', duration: 0.18 }, 0.22);
+
+        // Stage 4 (0.44 -> 0.60): Envelope glides smoothly down & fades while full personal letter opens forward
+        tl.to(
+          envelopeUnitRef.current,
+          { y: 185, scale: 0.88, opacity: 0, ease: 'power2.inOut', duration: 0.16 },
+          0.44
+        );
+        tl.fromTo(
+          envelopeUnitRef.current,
+          { pointerEvents: 'auto' },
+          { pointerEvents: 'none', duration: 0.001, ease: 'steps(1)', immediateRender: false },
+          0.48
+        );
+        tl.fromTo(
+          letterSheetRef.current,
+          { pointerEvents: 'none' },
+          { pointerEvents: 'auto', duration: 0.001, ease: 'steps(1)', immediateRender: false },
+          0.48
         );
         tl.to(
           letterSheetRef.current,
-          { y: 0, scale: 1, opacity: 1, ease: 'power3.out', duration: 0.22 },
-          0.34
+          { y: 0, scale: 1, rotateX: 0, opacity: 1, ease: 'power3.out', duration: 0.18 },
+          0.46
         );
-        tl.to(headerRef.current, { y: -8, opacity: 0.92, ease: 'power1.out', duration: 0.18 }, 0.48);
+        tl.to(headerRef.current, { y: -4, opacity: 0.96, ease: 'power1.out', duration: 0.15 }, 0.48);
 
-        // 0.50 -> 0.88: Progressive kinetic typography reveal (100% reversible on scroll up)
-        tl.to(quoteRef.current, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.11 }, 0.5);
-        tl.to(para1Ref.current, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.13 }, 0.59);
-        tl.to(para2Ref.current, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.13 }, 0.69);
-        tl.to(signatureRef.current, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.11 }, 0.79);
+        // Stage 5 (0.58 -> 0.90): Kinetic progressive typography reveal (100% reversible on scroll up)
+        tl.to(quoteRef.current, { opacity: 1, y: 0, rotateX: 0, ease: 'power2.out', duration: 0.09 }, 0.58);
+        tl.to(para1Ref.current, { opacity: 1, y: 0, rotateX: 0, ease: 'power2.out', duration: 0.11 }, 0.65);
+        tl.to(para2Ref.current, { opacity: 1, y: 0, rotateX: 0, ease: 'power2.out', duration: 0.11 }, 0.74);
+        tl.to(signatureRef.current, { opacity: 1, y: 0, rotateX: 0, ease: 'power2.out', duration: 0.09 }, 0.83);
 
-        // 0.90 -> 1.00: Quiet reading hold
-        tl.to({}, { duration: 0.1 }, 0.9);
+        // Stage 6 (0.91 -> 1.00): Calm reading hold
+        tl.to({}, { duration: 0.09 }, 0.91);
       },
       sectionRef
     );
@@ -119,18 +161,18 @@ export function Chapter02Letter() {
     const st = triggerRef.current;
     if (!st) return;
     const targetY = st.start + (st.end - st.start) * ratio;
-    gsap.to(window, { duration: 0.9, ease: 'power2.inOut', scrollTo: { y: targetY, autoKill: true } });
+    gsap.to(window, { duration: 0.95, ease: 'power2.inOut', scrollTo: { y: targetY, autoKill: true } });
   };
 
   return (
     <section
       id="chapter-02"
       ref={sectionRef}
-      className="relative bg-light-surface-container-low border-t border-light-outline-variant/50"
+      className="relative bg-light-surface-container-low"
     >
       <div
         ref={pinRef}
-        className="relative h-[100dvh] w-full overflow-hidden flex items-center justify-center px-4 sm:px-6"
+        className="relative h-[100dvh] w-full overflow-hidden flex items-center justify-center px-4 sm:px-6 perspective-scene"
       >
         <div className="absolute inset-0 film-grain pointer-events-none" aria-hidden="true" />
         <AmbientParticles variant="warm" className="opacity-65" />
@@ -139,91 +181,53 @@ export function Chapter02Letter() {
         <div
           ref={glowRef}
           aria-hidden="true"
-          className="pointer-events-none absolute w-[420px] h-[420px] sm:w-[540px] sm:h-[540px] rounded-full bg-[radial-gradient(circle,rgba(232,216,188,0.85)_0%,rgba(232,201,199,0.28)_50%,transparent_75%)] blur-2xl will-change-transform"
+          className="pointer-events-none absolute w-[440px] h-[440px] sm:w-[580px] sm:h-[580px] rounded-full bg-[radial-gradient(circle,rgba(232,216,188,0.85)_0%,rgba(232,201,199,0.28)_50%,transparent_75%)] blur-2xl will-change-transform"
         />
 
-        <div className="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center pt-14 pb-16 sm:pt-16 sm:pb-14">
+        {/* 3D Orbital Depth Ring */}
+        <div
+          ref={haloRingRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute w-[520px] h-[520px] sm:w-[700px] sm:h-[700px] rounded-full border border-soft-gold/30 will-change-transform"
+        />
+
+        <div className="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center pt-20 pb-20 sm:pt-24 sm:pb-20">
           {/* Chapter Header */}
           <div ref={headerRef} className="text-center flex flex-col items-center gap-1 mb-5 sm:mb-7 will-change-transform">
             <span className="font-label text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-light-primary">
               {openingLetter.eyebrow}
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium text-light-on-surface">
-              {openingLetter.title}
-            </h2>
+            <KineticText
+              as="h2"
+              mode="trigger"
+              text={openingLetter.title}
+              className="font-display text-3xl sm:text-4xl md:text-5xl font-medium text-light-on-surface leading-tight"
+            />
             <p className="font-body text-xs sm:text-sm text-light-on-surface-variant">
               {openingLetter.hint}
             </p>
           </div>
 
-          {/* Physical Envelope + Foreground Personal Letter Stage */}
-          <div className="relative w-full max-w-xl min-h-[320px] sm:min-h-[360px] flex items-center justify-center perspective-scene">
-            {/* Physical Envelope */}
+          {/* Physical Envelope + Foreground Unfolding Personal Letter */}
+          <div className="relative w-full max-w-xl min-h-[300px] sm:min-h-[340px] flex items-center justify-center perspective-scene">
+            {/* ENVELOPE UNIT (NO preserve-3d so child z-index layers sort strictly!) */}
             <div
-              ref={envelopeShellRef}
-              className="absolute z-[10] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[348px] sm:max-w-[420px] h-[204px] sm:h-[224px] rounded-xl shadow-[0_24px_54px_rgba(62,44,40,0.16)] will-change-transform"
+              ref={envelopeUnitRef}
+              className="absolute z-[20] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[332px] sm:w-[404px] h-[200px] sm:h-[222px] rounded-xl shadow-[0_26px_58px_rgba(62,44,40,0.18)] perspective-scene will-change-transform"
             >
-              {/* Inner Champagne Lining */}
+              {/* 1. Inner Champagne Lining (z-0) */}
               <div className="absolute inset-0 z-0 rounded-xl bg-gradient-to-b from-[#D9C29D] via-[#EBE0CE] to-[#F7F1E8] border border-light-outline-variant overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(62,44,40,0.14),transparent_58%)]" />
               </div>
 
-              {/* Pocket Slot Clip-Mask for Emerging Letter Paper */}
-              <div className="pointer-events-none absolute inset-x-0 -top-[160px] bottom-[8px] z-[12] overflow-hidden flex items-end justify-center px-5">
-                <div
-                  ref={peekCardRef}
-                  className="w-full h-[180px] rounded-t-xl bg-[#FFFDF9] border border-soft-gold/70 shadow-md p-4 text-center flex flex-col items-center gap-1.5 will-change-transform"
-                >
-                  <span className="font-label text-[10px] font-semibold uppercase tracking-[0.2em] text-light-primary">
-                    Personal Letter
-                  </span>
-                  <p className="font-headline text-base italic text-light-on-surface line-clamp-2">
-                    {openingLetter.quote}
-                  </p>
-                </div>
-              </div>
-
-              {/* Front Paper Pocket Folds */}
-              <div className="pointer-events-none absolute inset-0 z-[20] rounded-xl overflow-hidden">
-                <svg
-                  viewBox="0 0 420 220"
-                  preserveAspectRatio="none"
-                  className="w-full h-full block"
-                  aria-hidden="true"
-                >
-                  <polygon points="0,0 175,112 0,220" fill="#F2E8DB" />
-                  <polygon points="420,0 245,112 420,220" fill="#ECE0D1" />
-                  <polygon points="0,220 175,112 245,112 420,220" fill="#FAF4EC" />
-                  <line x1="0" y1="0" x2="175" y2="112" stroke="#D9BEB6" strokeWidth="1.1" />
-                  <line x1="420" y1="0" x2="245" y2="112" stroke="#D9BEB6" strokeWidth="1.1" />
-                  <polyline
-                    points="0,220 175,112 245,112 420,220"
-                    fill="none"
-                    stroke="#D5B6AE"
-                    strokeWidth="1.25"
-                  />
-                </svg>
-
-                <div className="absolute inset-x-0 bottom-3 flex flex-col items-center pointer-events-auto">
-                  <button
-                    type="button"
-                    onClick={() => scrubToProgress(0.86)}
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-[10px] font-semibold uppercase tracking-[0.18em] shadow-sm hover:scale-[1.03] transition-transform cursor-pointer"
-                  >
-                    <MailOpen className="w-3 h-3" aria-hidden="true" />
-                    <span>Unfold Letter</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Top Triangular 3D Flap (Fixed rotateY(180deg) -> stands UP ▲ when opened!) */}
+              {/* 2. Top 3D Triangular Flap (transformStyle preserve-3d ONLY here) */}
               <div
                 ref={flapRef}
                 style={{
                   transformOrigin: 'top center',
                   transformStyle: 'preserve-3d',
                 }}
-                className="pointer-events-none absolute top-0 inset-x-0 h-[116px] sm:h-[126px] will-change-transform"
+                className="pointer-events-none absolute top-0 inset-x-0 h-[114px] sm:h-[126px] z-30 will-change-transform"
               >
                 <div
                   style={{ backfaceVisibility: 'hidden' }}
@@ -248,10 +252,67 @@ export function Chapter02Letter() {
                 </div>
               </div>
 
-              {/* Wax Seal */}
+              {/* 3. PHYSICAL LETTER SLIDING UP OUT OF THE POCKET (z-15: behind front pocket z-20, in front of open flap z-5) */}
+              <div
+                ref={pullLetterRef}
+                className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[12px] z-[15] w-[294px] sm:w-[356px] h-[168px] sm:h-[186px] rounded-xl bg-[#FFFDF9] border border-soft-gold/75 shadow-[0_14px_34px_rgba(62,44,40,0.16)] p-4 sm:p-5 text-left flex flex-col justify-between will-change-transform"
+              >
+                <div className="flex items-center justify-between border-b border-light-outline-variant/55 pb-2">
+                  <span className="font-label text-[10px] font-semibold uppercase tracking-[0.2em] text-light-primary">
+                    Personal Letter
+                  </span>
+                  <span className="font-label text-[10px] font-semibold tracking-[0.16em] text-light-on-surface-variant">
+                    {identity.celebrationDateShort}
+                  </span>
+                </div>
+                <p className="font-headline text-base sm:text-lg italic text-light-on-surface leading-snug line-clamp-3">
+                  {openingLetter.quote}
+                </p>
+                <div className="flex items-center justify-between">
+                  <span className="font-script text-xl text-light-primary">{openingLetter.signature}</span>
+                  <span className="font-label text-[10px] uppercase tracking-widest text-light-on-surface-variant/70">
+                    For Cina
+                  </span>
+                </div>
+              </div>
+
+              {/* 4. Front Paper Pocket Folds (z-20) */}
+              <div className="pointer-events-none absolute inset-0 z-[20] rounded-xl overflow-hidden">
+                <svg
+                  viewBox="0 0 420 220"
+                  preserveAspectRatio="none"
+                  className="w-full h-full block"
+                  aria-hidden="true"
+                >
+                  <polygon points="0,0 175,112 0,220" fill="#F2E8DB" />
+                  <polygon points="420,0 245,112 420,220" fill="#ECE0D1" />
+                  <polygon points="0,220 175,112 245,112 420,220" fill="#FAF4EC" />
+                  <line x1="0" y1="0" x2="175" y2="112" stroke="#D9BEB6" strokeWidth="1.1" />
+                  <line x1="420" y1="0" x2="245" y2="112" stroke="#D9BEB6" strokeWidth="1.1" />
+                  <polyline
+                    points="0,220 175,112 245,112 420,220"
+                    fill="none"
+                    stroke="#D5B6AE"
+                    strokeWidth="1.25"
+                  />
+                </svg>
+
+                <div className="absolute inset-x-0 bottom-3 flex flex-col items-center pointer-events-auto">
+                  <button
+                    type="button"
+                    onClick={() => scrubToProgress(0.88)}
+                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-[10px] font-semibold uppercase tracking-[0.18em] shadow-sm hover:scale-[1.03] transition-transform cursor-pointer"
+                  >
+                    <MailOpen className="w-3 h-3" aria-hidden="true" />
+                    <span>Unfold Letter</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* 5. Embossed Wax Seal (z-35) */}
               <div
                 ref={sealRef}
-                className="pointer-events-none absolute top-[88px] sm:top-[96px] left-1/2 -translate-x-1/2 z-[35] w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-gradient-to-br from-[#8B4A5A] via-burgundy to-[#532934] border-2 border-soft-gold shadow-[0_8px_20px_rgba(62,44,40,0.32)] flex items-center justify-center will-change-transform"
+                className="pointer-events-none absolute top-[86px] sm:top-[96px] left-1/2 -translate-x-1/2 z-[35] w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-gradient-to-br from-[#8B4A5A] via-burgundy to-[#532934] border-2 border-soft-gold shadow-[0_8px_20px_rgba(62,44,40,0.32)] flex items-center justify-center will-change-transform"
               >
                 <div className="w-11 h-11 rounded-full border border-soft-gold/55 flex items-center justify-center">
                   <span className="font-script text-base sm:text-lg font-semibold text-soft-champagne">
@@ -261,10 +322,10 @@ export function Chapter02Letter() {
               </div>
             </div>
 
-            {/* Foreground Scroll-Emerged Full Personal Letter Sheet */}
+            {/* FULL UNFOLDED PERSONAL LETTER SHEET (z-[35]) */}
             <article
               ref={letterSheetRef}
-              className="relative z-[30] w-full rounded-2xl bg-[#FFFDF9] border border-light-outline-variant p-5 sm:p-8 shadow-[0_24px_60px_rgba(62,44,40,0.16)] text-left flex flex-col gap-3 sm:gap-4 will-change-transform"
+              className="relative z-[35] w-full rounded-2xl bg-[#FFFDF9] border border-soft-gold/65 p-5 sm:p-8 shadow-[0_28px_68px_rgba(62,44,40,0.16)] text-left flex flex-col gap-3 sm:gap-4 will-change-transform"
             >
               <div className="flex items-center justify-between border-b border-light-outline-variant/60 pb-2.5">
                 <span className="font-label text-[11px] font-semibold uppercase tracking-[0.2em] text-light-primary">
@@ -282,19 +343,19 @@ export function Chapter02Letter() {
 
               <p
                 ref={quoteRef}
-                className="font-headline text-lg sm:text-2xl font-medium text-light-on-surface italic leading-snug"
+                className="font-headline text-lg sm:text-2xl font-medium text-light-on-surface italic leading-snug will-change-transform"
               >
                 {openingLetter.quote}
               </p>
 
               <div className="flex flex-col gap-2.5 sm:gap-3 font-body text-sm sm:text-[15px] text-light-on-surface-variant leading-relaxed">
-                <p ref={para1Ref}>{openingLetter.paragraphs[0]}</p>
-                <p ref={para2Ref}>{openingLetter.paragraphs[1]}</p>
+                <p ref={para1Ref} className="will-change-transform">{openingLetter.paragraphs[0]}</p>
+                <p ref={para2Ref} className="will-change-transform">{openingLetter.paragraphs[1]}</p>
               </div>
 
               <div
                 ref={signatureRef}
-                className="pt-2.5 sm:pt-3 border-t border-light-outline-variant/60 flex items-center justify-between"
+                className="pt-2.5 sm:pt-3 border-t border-light-outline-variant/60 flex items-center justify-between will-change-transform"
               >
                 <span className="font-script text-2xl sm:text-3xl text-light-primary">
                   {openingLetter.signature}
