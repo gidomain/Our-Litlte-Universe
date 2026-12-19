@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Palette */
+  --color-warm-ivory: #F7F1E8;
+  --color-soft-champagne: #E8D8BC;
+  --color-muted-blush: #E8C9C7;
+  --color-dusty-rose: #C99498;
+  --color-burgundy: #713D4B;
+  --color-cocoa-brown: #604B46;
+  --color-deep-midnight: #211F2B;
+  --color-soft-gold: #D7B982;
+
+  /* Light Semantic Tokens */
+  --color-light-primary: #713D4B;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #E8C9C7;
+  --color-light-on-primary-container: #360D1A;
+  --color-light-secondary: #643B3F;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #E8D8BC;
+  --color-light-on-secondary-container: #3E2C28;
+  --color-light-surface: #F7F1E8;
+  --color-light-surface-container-low: #F3EADF;
+  --color-light-surface-container: #EDE1D1;
+  --color-light-surface-container-high: #E8D8BC;
+  --color-light-on-surface: #3E2C28;
+  --color-light-on-surface-variant: #604B46;
+  --color-light-outline: #A58B85;
+  --color-light-outline-variant: #DDC0BA;
+
+  /* Nocturnal Semantic Tokens */
+  --color-dark-primary: #E1C28B;
+  --color-dark-on-primary: #261900;
+  --color-dark-primary-container: #4F212F;
+  --color-dark-on-primary-container: #FFD9E0;
+  --color-dark-secondary: #D39DA1;
+  --color-dark-on-secondary: #311115;
+  --color-dark-surface: #211F2B;
+  --color-dark-surface-container-low: #292635;
+  --color-dark-surface-container: #312E40;
+  --color-dark-surface-container-high: #3B374D;
+  --color-dark-on-surface: #F7F1E8;
+  --color-dark-on-surface-variant: #E8D8BC;
+  --color-dark-outline: #9E8C8F;
+  --color-dark-outline-variant: #514346;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-headline: "Cormorant Garamond", Georgia, serif;
+  --font-title: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-label: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-script: "Caveat", cursive;
+
+  /* Spacing Rhythm (8px base) */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-chapter: 96px;
+
+  /* Signature Filmic Easing */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.film-grain {
+  background-image: radial-gradient(rgba(62, 44, 40, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.perspective-scene {
+  perspective: 1100px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(12px, -22px, 0) rotate(8deg);
+    opacity: 0.85;
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes wavePulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.particle-float {
+  animation: floatSlow 9s var(--ease-cinematic) infinite;
+}
+
+.star-twinkle {
+  animation: starTwinkle 4.5s ease-in-out infinite;
+}
+
+.wave-bar {
+  transform-origin: bottom;
+  animation: wavePulse 1.1s ease-in-out infinite;
+}
+
+.wave-paused .wave-bar {
+  animation-play-state: paused;
+  transform: scaleY(0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle-float,
+  .star-twinkle,
+  .wave-bar {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,1712 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Little Universe — For Cina, From Bewok</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F7F1E8',
+        'soft-champagne': '#E8D8BC',
+        'muted-blush': '#E8C9C7',
+        'dusty-rose': '#C99498',
+        'burgundy': '#713D4B',
+        'cocoa-brown': '#604B46',
+        'deep-midnight': '#211F2B',
+        'soft-gold': '#D7B982',
+        'light-primary': '#713D4B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8C9C7',
+        'light-on-primary-container': '#360D1A',
+        'light-secondary': '#643B3F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8D8BC',
+        'light-on-secondary-container': '#3E2C28',
+        'light-surface': '#F7F1E8',
+        'light-surface-container-low': '#F3EADF',
+        'light-surface-container': '#EDE1D1',
+        'light-surface-container-high': '#E8D8BC',
+        'light-on-surface': '#3E2C28',
+        'light-on-surface-variant': '#604B46',
+        'light-outline': '#A58B85',
+        'light-outline-variant': '#DDC0BA',
+        'dark-primary': '#E1C28B',
+        'dark-on-primary': '#261900',
+        'dark-primary-container': '#4F212F',
+        'dark-on-primary-container': '#FFD9E0',
+        'dark-secondary': '#D39DA1',
+        'dark-on-secondary': '#311115',
+        'dark-surface': '#211F2B',
+        'dark-surface-container-low': '#292635',
+        'dark-surface-container': '#312E40',
+        'dark-surface-container-high': '#3B374D',
+        'dark-on-surface': '#F7F1E8',
+        'dark-on-surface-variant': '#E8D8BC',
+        'dark-outline': '#9E8C8F',
+        'dark-outline-variant': '#514346',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'chapter': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'script': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'script-lg': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'script-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'micro': '200ms',
+        'button': '260ms',
+        'card': '380ms',
+        'text-reveal': '650ms',
+        'image-reveal': '850ms',
+        'chapter-transition': '950ms',
+        'envelope-unfold': '1100ms',
+      },
+      transitionDelay: {
+        'micro': '0ms',
+        'button': '0ms',
+        'card': '0ms',
+        'text-reveal': '0ms',
+        'image-reveal': '0ms',
+        'chapter-transition': '0ms',
+        'envelope-unfold': '0ms',
+      },
+      transitionTimingFunction: {
+        'micro': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'button': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'text-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'chapter-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'envelope-unfold': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Subtle 35mm film grain texture (CSS-only, zero layout cost) */
+    .film-grain {
+      background-image: radial-gradient(rgba(62, 44, 40, 0.06) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Scroll-driven cinematic transitions (GPU transform, opacity, clip-path only) */
+    .scrub-layer {
+      will-change: transform, opacity, clip-path;
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1), transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating dust, petal particles & twinkling stars */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0.45; }
+      50% { transform: translate3d(12px, -22px, 0) rotate(8deg); opacity: 0.85; }
+    }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 0.95; transform: scale(1.2); }
+    }
+    .particle-float {
+      animation: floatSlow 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform, opacity;
+    }
+    .star-twinkle {
+      animation: starTwinkle 4.5s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+    section.is-offscreen .particle-float,
+    section.is-offscreen .star-twinkle {
+      animation-play-state: paused;
+    }
+
+    /* Waveform bars */
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .wave-bar {
+      transform-origin: bottom;
+      animation: wavePulse 1.1s ease-in-out infinite;
+    }
+    .wave-paused .wave-bar {
+      animation-play-state: paused;
+      transform: scaleY(0.3);
+    }
+
+    /* 3D Physical Envelope & Wax Seal */
+    .perspective-scene {
+      perspective: 1100px;
+    }
+    .envelope-flap {
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .notes-dimmed .note-card {
+      opacity: 0.45;
+      transform: scale(0.96);
+    }
+
+    /* Dialog backdrop */
+    dialog::backdrop {
+      background: rgba(33, 31, 43, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .particle-float, .wave-bar, .star-twinkle {
+        animation: none !important;
+      }
+      .reveal-item, .scrub-layer {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container overflow-x-clip">
+
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-light-surface-container/60 pointer-events-none" aria-hidden="true">
+    <div id="reading-progress" class="h-full bg-light-primary origin-left transition-transform duration-micro ease-micro" style="transform: scaleX(0);"></div>
+  </div>
+
+  <!-- Minimalist Floating Chapter Navigation -->
+  <header class="fixed top-gutter-md left-1/2 -translate-x-1/2 z-40 w-[calc(100%-32px)] max-w-4xl">
+    <nav aria-label="Chapter Navigation" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-surface/90 border border-light-outline-variant shadow-sm backdrop-blur-md">
+      <a href="#chapter-01" class="flex items-center gap-gutter-xs text-light-on-surface hover:text-light-primary transition-colors duration-micro">
+        <span class="font-display text-title-lg italic font-semibold">C &amp; B</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-gutter-sm" id="desktop-nav-links">
+        <a href="#chapter-01" data-nav="chapter-01" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-primary transition-colors">Opening</a>
+        <a href="#chapter-02" data-nav="chapter-02" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-primary transition-colors">Letter</a>
+        <a href="#chapter-03" data-nav="chapter-03" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-primary transition-colors">Memories</a>
+        <a href="#chapter-04" data-nav="chapter-04" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-primary transition-colors">Little Things</a>
+        <a href="#chapter-05" data-nav="chapter-05" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-primary transition-colors">Gallery</a>
+        <a href="#chapter-07" data-nav="chapter-07" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-primary transition-colors">Wish</a>
+        <a href="#chapter-08" data-nav="chapter-08" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-primary transition-colors">Final</a>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="replay-opening-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm uppercase hover:bg-light-secondary-container transition-colors duration-button">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">replay</span>
+          <span data-design-text-token="label-sm">Replay</span>
+        </button>
+
+        <button id="mobile-menu-toggle" type="button" aria-label="Open chapter menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant">
+          <span class="material-symbols-outlined text-title-md">menu</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Chapter Drawer -->
+    <div id="mobile-nav-drawer" hidden class="mt-gutter-sm p-gutter-md rounded-xl bg-light-surface border border-light-outline-variant shadow-lg md:hidden">
+      <div class="grid grid-cols-2 gap-gutter-xs">
+        <a href="#chapter-01" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-sm uppercase text-light-on-surface hover:bg-light-surface-container">01. Opening</a>
+        <a href="#chapter-02" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-sm uppercase text-light-on-surface hover:bg-light-surface-container">02. Letter</a>
+        <a href="#chapter-03" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-sm uppercase text-light-on-surface hover:bg-light-surface-container">03. Memories</a>
+        <a href="#chapter-04" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-sm uppercase text-light-on-surface hover:bg-light-surface-container">04. Little Things</a>
+        <a href="#chapter-05" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-sm uppercase text-light-on-surface hover:bg-light-surface-container">05. Gallery</a>
+        <a href="#chapter-06" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-sm uppercase text-light-on-surface hover:bg-light-surface-container">06. Surprise</a>
+        <a href="#chapter-07" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-sm uppercase text-light-on-surface hover:bg-light-surface-container">07. Wish</a>
+        <a href="#chapter-08" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-sm uppercase text-light-on-surface hover:bg-light-surface-container">08. Final Letter</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 01: A LITTLE UNIVERSE MADE OF US (PINNED OPENING SEQUENCE)    -->
+    <!-- ===================================================================== -->
+    <section id="chapter-01" data-scene="opening" class="relative min-h-[2048px] bg-light-surface" data-stitch-vh="min-h-[2048px]===min-h-[200vh]">
+      <div class="sticky top-0 h-[1024px] overflow-hidden flex items-center justify-center px-gutter-lg py-chapter" data-stitch-vh="h-[1024px]===h-screen">
+        <!-- Layer 01: Atmospheric Background Photo with Volumetric Glow & Film Grain -->
+        <div id="hero-bg-layer" class="scrub-layer absolute inset-0" data-parallax="0.12">
+          <img src="images/image_1.png" alt="Warm ivory botanical light" class="w-full h-full object-cover opacity-70">
+          <div class="absolute inset-0 bg-gradient-to-b from-light-surface/90 via-light-surface/75 to-light-surface"></div>
+          <div class="absolute inset-0 film-grain pointer-events-none"></div>
+        </div>
+
+        <!-- Layer 02: Background Botanical & Dust Particles -->
+        <div id="hero-particles" class="scrub-layer absolute inset-0 pointer-events-none overflow-hidden" data-parallax="0.22" aria-hidden="true">
+          <span class="particle-float absolute top-[18%] left-[14%] w-2.5 h-2.5 rounded-full bg-soft-gold/60"></span>
+          <span class="particle-float absolute top-[28%] right-[18%] w-3 h-3 rounded-full bg-dusty-rose/50" style="animation-delay: -2s;"></span>
+          <span class="particle-float absolute bottom-[25%] left-[22%] w-2 h-2 rounded-full bg-soft-champagne/80" style="animation-delay: -4s;"></span>
+          <span class="particle-float absolute top-[62%] right-[12%] w-3.5 h-3.5 rounded-full bg-muted-blush/70" style="animation-delay: -6s;"></span>
+          <span class="hidden md:block particle-float absolute top-[40%] left-[8%] w-2 h-2 rounded-full bg-soft-gold/50" style="animation-delay: -3s;"></span>
+          <span class="hidden md:block particle-float absolute bottom-[32%] right-[26%] w-2.5 h-2.5 rounded-full bg-dusty-rose/40" style="animation-delay: -5s;"></span>
+        </div>
+
+        <!-- Layer 04: Foreground Drifting Botanical Petals (Sweep across viewport on scroll) -->
+        <div id="hero-petals-left" class="scrub-layer hidden md:block absolute left-8 top-1/3 w-20 h-20 rounded-full bg-muted-blush/45 border border-dusty-rose/30 pointer-events-none" aria-hidden="true"></div>
+        <div id="hero-petals-right" class="scrub-layer hidden md:block absolute right-10 bottom-1/4 w-24 h-24 rounded-full bg-soft-champagne/55 border border-soft-gold/30 pointer-events-none" aria-hidden="true"></div>
+
+        <!-- Layer 05: Foreground Sealed Letter Entry & Main Trigger -->
+        <div id="hero-content" class="scrub-layer relative z-10 max-w-2xl mx-auto text-center flex flex-col items-center gap-gutter-md pt-gutter-xl">
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary">22.12.2026 — For Natalia Diana Christy</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant italic">To the day the world became a little more beautiful.</p>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            For Cina, From Bewok.
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-xl text-pretty">
+            There&#39;s something special I have been wanting to tell you.
+          </p>
+
+          <!-- Sealed Entry Envelope & Wax Seal -->
+          <div id="entry-sealed-card" class="w-full max-w-md rounded-xl bg-light-surface/95 border border-light-outline-variant p-gutter-lg shadow-md flex flex-col items-center gap-gutter-sm backdrop-blur-sm">
+            <div id="entry-wax-seal" class="w-14 h-14 rounded-full bg-light-secondary-container border-2 border-soft-gold flex items-center justify-center shadow-sm transition-transform duration-card">
+              <span class="font-script text-script-md text-light-primary">B ♡ C</span>
+            </div>
+            <div id="entry-opening-note" class="flex flex-col items-center gap-gutter-xs">
+              <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Untuk Cina, dari Bewok.</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+                Aku punya sesuatu yang ingin aku ceritakan. Jadi, izinkan aku mengajakmu berjalan melewati sedikit cerita dan kenangan kita.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-gutter-xs flex flex-col items-center gap-gutter-sm">
+            <button id="open-my-letter-btn" type="button" data-magnetic data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg uppercase tracking-widest transition-transform duration-button ease-button hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface shadow-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+              <span data-design-text-token="label-lg">Open My Letter</span>
+            </button>
+            <button id="manual-browse-btn" type="button" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant hover:text-light-primary transition-colors">
+              Or scroll manually to explore
+            </button>
+          </div>
+        </div>
+
+        <!-- Cinematic Mask Veil transitioning seamlessly into Chapter 02 -->
+        <div id="hero-transition-veil" class="scrub-layer absolute inset-0 z-20 bg-light-surface-container-low pointer-events-none" style="opacity: 0;" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 02: THE ENVELOPE SCENE (PINNED SCROLL-SCRUBBED SEQUENCE)      -->
+    <!-- ===================================================================== -->
+    <section id="chapter-02" data-scene="envelope" class="relative min-h-[2252px] bg-light-surface-container-low border-t border-light-outline-variant/50" data-stitch-vh="min-h-[2252px]===min-h-[220vh]">
+      <div class="sticky top-0 h-[1024px] overflow-hidden flex items-center justify-center px-gutter-lg py-chapter" data-stitch-vh="h-[1024px]===h-screen">
+        <!-- Directional Warm Light Glow -->
+        <div id="envelope-light-glow" class="scrub-layer absolute w-96 h-96 rounded-full bg-soft-champagne/45 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+        <div id="envelope-stage" class="scrub-layer relative z-10 max-w-3xl w-full mx-auto flex flex-col items-center text-center gap-gutter-lg">
+          <div id="envelope-header" class="scrub-layer flex flex-col items-center gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Chapter 02</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">A Letter From Bewok</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Keep scrolling to unseal and unfold the letter.</p>
+          </div>
+
+          <!-- 3D Physical Envelope + Emerging Letter Stage -->
+          <div id="envelope-wrapper" class="scrub-layer perspective-scene relative w-full max-w-xl">
+            <!-- Closed/Unfolding Envelope Body -->
+            <div id="envelope-closed" class="scrub-layer relative rounded-xl bg-light-surface p-gutter-xl border border-light-outline-variant shadow-md flex flex-col items-center gap-gutter-md">
+              <!-- Physical Top Flap (Scroll-scrubbed rotateX 0 -> 180deg) -->
+              <div id="envelope-flap" class="envelope-flap w-full h-4 rounded-t-xl bg-light-secondary-container/80 border-b border-light-outline-variant/60 -mt-gutter-xl mb-gutter-xs"></div>
+
+              <!-- Champagne Wax Seal -->
+              <div id="wax-seal" class="scrub-layer w-16 h-16 rounded-full bg-light-secondary-container border-2 border-soft-gold flex items-center justify-center shadow-sm">
+                <span class="font-script text-script-md text-light-primary">B ♡ C</span>
+              </div>
+
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">For Cina</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sealed with warmth &amp; quiet gratitude</p>
+              </div>
+
+              <button id="open-letter-btn" type="button" data-magnetic data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm uppercase tracking-widest transition-transform duration-button ease-button hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                <span data-design-text-token="label-sm">Jump to Unfolded Letter</span>
+              </button>
+            </div>
+
+            <!-- Scroll-Emerged Letter Sheet -->
+            <article id="envelope-opened" class="scrub-layer mt-gutter-md rounded-xl bg-light-surface p-gutter-lg md:p-gutter-xl border border-light-outline-variant shadow-lg text-left flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant/60 pb-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Personal Letter</span>
+                <button id="close-letter-btn" type="button" class="font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-primary transition-colors">Replay Seal</button>
+              </div>
+
+              <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface italic">
+                &#34;Untuk Cina, seseorang yang selalu punya tempat istimewa dalam cerita Bewok.&#34;
+              </p>
+
+              <div id="letter-body-lines" class="scrub-layer flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant leading-relaxed">
+                <p data-design-text-token="body-md">
+                  Aku membuat tempat kecil ini bukan hanya untuk merayakan hari lahirmu. Aku ingin menyimpan beberapa bagian dari cerita kita, supaya kapan pun kamu ingin kembali mengingatnya, semuanya masih ada di sini.
+                </p>
+                <p data-design-text-token="body-md">
+                  Ada banyak hal yang mungkin tidak selalu bisa aku ungkapkan secara langsung. Jadi, kali ini aku mencoba merangkumnya dalam sesuatu yang bisa kamu buka kapan saja.
+                </p>
+              </div>
+
+              <div class="pt-gutter-sm border-t border-light-outline-variant/60 flex items-center justify-between">
+                <span data-design-text-token="script-lg" class="font-script text-script-lg text-light-primary">With love, Bewok.</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">22.12.2026</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 03: CINEMATIC MEMORY FILM (VARIED SCROLL-SCRUBBED SHOTS)      -->
+    <!-- ===================================================================== -->
+    <section id="chapter-03" data-scene="memories" class="relative py-chapter px-gutter-lg bg-light-surface">
+      <div class="max-w-5xl mx-auto">
+        <header class="text-center max-w-2xl mx-auto mb-section flex flex-col items-center gap-gutter-sm" data-scrub-fade>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Chapter 03 — Cinematic Memory Film</span>
+          <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+            Every Moment Has a Place in My Heart
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">
+            Somewhere between yesterday, today, and all the tomorrows, there is a little universe that belongs to us.
+          </p>
+        </header>
+
+        <!-- Continuous Multi-Shot Memory Sequence -->
+        <div class="relative flex flex-col gap-chapter">
+          <!-- Vertical Film Line (Desktop) -->
+          <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-light-outline-variant/70 -translate-x-1/2" aria-hidden="true"></div>
+
+          <!-- Shot 01: Dolly-In Push + Foreground Petal Sweep + Mask Unfold -->
+          <article data-memory-shot="1" class="relative grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+            <div class="hidden md:block absolute -left-6 top-8 w-14 h-14 rounded-full bg-muted-blush/40 border border-dusty-rose/30 pointer-events-none scrub-layer" data-shot-petal="1" aria-hidden="true"></div>
+            <div class="md:col-span-6 scrub-layer" data-shot-media="1">
+              <div class="rounded-lg overflow-hidden bg-light-surface-container border border-light-outline-variant shadow-sm aspect-[4/3]">
+                <img src="images/image_2.png" alt="The Day Our Story Began" loading="eager" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="md:col-span-6 md:pl-gutter-xl flex flex-col gap-gutter-sm scrub-layer" data-shot-text="1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Memory 01 — The Beginning</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">The Day Our Story Began</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+                Kadang sesuatu yang besar dimulai dari hal yang sangat sederhana. Dan tanpa kita sadari, beberapa momen sederhana justru menjadi awal dari cerita yang begitu berarti.
+              </p>
+            </div>
+          </article>
+
+          <!-- Shot 02: Directional Pan-Left + Layer Wipe -->
+          <article data-memory-shot="2" class="relative grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+            <div class="md:col-span-6 md:order-2 scrub-layer" data-shot-media="2">
+              <div class="rounded-lg overflow-hidden bg-light-surface-container border border-light-outline-variant shadow-sm aspect-[16/10]">
+                <img src="images/image_3.png" alt="Places, Moments, and Us" loading="eager" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="md:col-span-6 md:order-1 md:pr-gutter-xl md:text-right flex flex-col gap-gutter-sm md:items-end scrub-layer" data-shot-text="2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Memory 02 — Little Adventures</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Places, Moments, and Us</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+                Tidak selalu tentang ke mana kita pergi. Yang membuatnya istimewa adalah siapa yang ada di samping kita.
+              </p>
+            </div>
+          </article>
+
+          <!-- Shot 03: Multi-Depth Overlapping Photos (Center Focus + Supporting Depth Layers) -->
+          <article data-memory-shot="3" class="relative grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+            <div class="md:col-span-6 relative flex items-center justify-center py-gutter-lg">
+              <!-- Supporting Depth Photo Left -->
+              <div class="hidden sm:block absolute -left-2 top-2 w-36 aspect-[4/3] rounded-md overflow-hidden border border-light-outline-variant shadow-sm opacity-75 scrub-layer" data-shot-bg-left="3">
+                <img src="images/image_4.png" alt="Warm sunlit detail" loading="eager" class="w-full h-full object-cover">
+              </div>
+              <!-- Supporting Depth Photo Right -->
+              <div class="hidden sm:block absolute -right-2 bottom-2 w-36 aspect-[4/3] rounded-md overflow-hidden border border-light-outline-variant shadow-sm opacity-75 scrub-layer" data-shot-bg-right="3">
+                <img src="images/image_5.png" alt="Warm evening light" loading="eager" class="w-full h-full object-cover">
+              </div>
+              <!-- Central Focus Portrait -->
+              <div class="relative z-10 w-4/5 max-w-xs rounded-lg overflow-hidden bg-light-surface-container border border-light-outline-variant shadow-lg aspect-[3/4] scrub-layer" data-shot-media="3">
+                <img src="images/image_6.png" alt="The Little Things" loading="eager" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="md:col-span-6 md:pl-gutter-xl flex flex-col gap-gutter-sm scrub-layer" data-shot-text="3">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Memory 03 — Small Things I Remember</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">The Little Things</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+                Hal-hal kecil yang mungkin tidak diingat orang lain, tetapi selalu punya tempat tersendiri dalam ingatanku.
+              </p>
+            </div>
+          </article>
+
+          <!-- Shot 04: Gentle Tilt-to-Level & Dolly-Out -->
+          <article data-memory-shot="4" class="relative grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+            <div class="md:col-span-6 md:order-2 scrub-layer" data-shot-media="4">
+              <div class="rounded-lg overflow-hidden bg-light-surface-container border border-light-outline-variant shadow-sm aspect-[4/3]">
+                <img src="images/image_7.png" alt="Moments Worth Remembering" loading="eager" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="md:col-span-6 md:order-1 md:pr-gutter-xl md:text-right flex flex-col gap-gutter-sm md:items-end scrub-layer" data-shot-text="4">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Memory 04 — The Days I Want to Keep</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Moments Worth Remembering</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+                Ada beberapa hari yang rasanya ingin kusimpan lebih lama. Bukan karena semuanya sempurna, tetapi karena kita menjalaninya bersama.
+              </p>
+            </div>
+          </article>
+
+          <!-- Shot 05: Panoramic Exit Transition into Chapter 04 -->
+          <article data-memory-shot="5" class="relative grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+            <div class="md:col-span-7 scrub-layer" data-shot-media="5">
+              <div class="rounded-lg overflow-hidden bg-light-surface-container border border-light-outline-variant shadow-sm aspect-[16/9]">
+                <img src="images/image_8.png" alt="To Be Continued" loading="eager" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="md:col-span-5 md:pl-gutter-lg flex flex-col gap-gutter-sm scrub-layer" data-shot-text="5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Memory 05 — Still Writing Our Story</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">To Be Continued</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+                Dan cerita kita belum selesai. Masih banyak halaman yang menunggu untuk ditulis.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 04: FLOATING LOVE NOTES STORY (SCROLL-SCRUBBED DEPTH)         -->
+    <!-- ===================================================================== -->
+    <section id="chapter-04" data-scene="notes" class="relative py-chapter px-gutter-lg bg-light-surface-container-low border-t border-light-outline-variant/50">
+      <div class="max-w-5xl mx-auto">
+        <header class="text-center max-w-2xl mx-auto mb-section flex flex-col items-center gap-gutter-sm" data-scrub-fade>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Chapter 04</span>
+          <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+            Cina, There Are So Many Little Things I Adore
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Scroll to move through each paper note—or tap any note to read it up close.
+          </p>
+        </header>
+
+        <div id="love-notes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Populated dynamically from WEBSITE_CONTENT.reasons -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 05: CINEMATIC GALLERY (DESKTOP HORIZONTAL TRACK / MOBILE VERT)-->
+    <!-- ===================================================================== -->
+    <section id="chapter-05" data-scene="gallery" class="relative py-chapter md:py-0 md:min-h-[2457px] bg-light-surface" data-stitch-vh="md:min-h-[2457px]===md:min-h-[240vh]">
+      <div class="md:sticky md:top-0 md:h-[1024px] md:overflow-hidden flex flex-col justify-center px-gutter-lg" data-stitch-vh="md:h-[1024px]===md:h-screen">
+        <div class="max-w-6xl w-full mx-auto">
+          <header class="text-center max-w-2xl mx-auto mb-gutter-lg flex flex-col items-center gap-gutter-xs" data-scrub-fade>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Chapter 05 — Cinematic Gallery</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+              A Gallery Full of Little Forever Moments
+            </h2>
+          </header>
+
+          <!-- Category Filter Chips -->
+          <div id="gallery-filters" class="flex flex-wrap items-center justify-center gap-gutter-sm mb-gutter-lg" role="tablist" aria-label="Gallery categories">
+            <button type="button" data-filter="all" class="gallery-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm uppercase transition-colors">All</button>
+            <button type="button" data-filter="Our Favorite Moments" class="gallery-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm uppercase hover:bg-light-secondary-container transition-colors">Our Favorite Moments</button>
+            <button type="button" data-filter="Little Adventures" class="gallery-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm uppercase hover:bg-light-secondary-container transition-colors">Little Adventures</button>
+            <button type="button" data-filter="Random Memories" class="gallery-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm uppercase hover:bg-light-secondary-container transition-colors">Random Memories</button>
+            <button type="button" data-filter="Beautiful Days" class="gallery-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm uppercase hover:bg-light-secondary-container transition-colors">Beautiful Days</button>
+          </div>
+
+          <!-- Film Strip Track (Horizontal Scrub on Desktop, Vertical Sequence on Mobile) -->
+          <div id="gallery-viewport" class="w-full md:overflow-hidden">
+            <div id="gallery-grid" class="scrub-layer grid grid-cols-1 gap-gutter-lg md:flex md:flex-nowrap md:gap-gutter-xl items-stretch">
+              <!-- Populated dynamically from WEBSITE_CONTENT.gallery -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 05B: SPECIAL VIDEO MEMORY SCENE (PAUSE, PLAY, AUTO-RESUME)    -->
+    <!-- ===================================================================== -->
+    <section id="chapter-05-video" data-scene="video-memory" class="relative py-chapter px-gutter-lg bg-light-surface-container-low border-t border-light-outline-variant/50">
+      <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-gutter-lg">
+        <header class="flex flex-col items-center gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Video Memory — Moving Pictures</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            A Moment Worth Pressing Play
+          </h2>
+          <p id="video-story-status-copy" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-xl">
+            The story pauses here for you. Press play whenever you are ready, and the film will continue once it ends.
+          </p>
+        </header>
+
+        <!-- Cinematic Video Frame -->
+        <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-dark-surface border border-light-outline-variant shadow-xl">
+          <video id="memory-video" poster="https://lh3.googleusercontent.com/aida/ALJJyrDwSlEybeyZp3ZrMEDO3vEFAFh4pZRHowvyYNZ0or4sJdNCzS6qc6qasNCLjxRJ4ZtzAHmZmPrg_1ZdkYUKZC7jZZXqJROSOH1oGv4mEGnY_ie0fjd3tsM3d0t7xnFLoNSpSJ2fXcv4ihb_0LPuKM1JKmlsvAFmOP9m5eG9H-MF8t4cPPXqXbmfWPds6h0x6oyQHUvA7g5LZCOi-2UkLxRPdDnvBnEYKL9O0sra6pYPp_Jp0TY7CEqoSx-pQVOH" playsinline preload="metadata" class="w-full h-full object-cover" data-stitch-original-poster="839479c092ffc7a0===../../images/gallery_sunlit_hands.jpg">
+            <source src="../../public/video/our-memory.mp4" type="video/mp4">
+          </video>
+
+          <!-- Fallback Animated Film-Reel Canvas (runs smoothly if local MP4 is not uploaded yet) -->
+          <div id="video-fallback-stage" hidden class="absolute inset-0 bg-dark-surface flex flex-col items-center justify-center p-gutter-xl text-center">
+            <img id="video-fallback-img" src="images/image_4.png" alt="Moving memory reel" class="absolute inset-0 w-full h-full object-cover opacity-50 transition-transform duration-[4000ms] ease-out scale-100">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/55 to-dark-surface/40"></div>
+            <div class="relative z-10 max-w-md flex flex-col items-center gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-primary">Memory Reel Playing</span>
+              <p id="video-fallback-caption" data-design-text-token="headline-sm" class="font-headline text-headline-sm italic text-dark-on-surface">
+                &#34;Every quiet afternoon with you feels like a scene I never want to end.&#34;
+              </p>
+              <div class="w-48 h-1 rounded-full bg-dark-surface-container overflow-hidden mt-gutter-xs">
+                <div id="video-fallback-progress" class="h-full bg-dark-primary origin-left" style="transform: scaleX(0);"></div>
+              </div>
+              <button id="video-fallback-pause-btn" type="button" class="mt-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant font-label text-label-sm uppercase">
+                Pause Reel
+              </button>
+            </div>
+          </div>
+
+          <!-- Poster Overlay & Explicit User-Initiated Play Trigger -->
+          <div id="video-poster-overlay" class="absolute inset-0 bg-dark-surface/60 flex flex-col items-center justify-center gap-gutter-md p-gutter-lg backdrop-blur-[2px]">
+            <button id="video-play-btn" type="button" data-magnetic aria-label="Play video memory" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-surface text-light-on-surface font-label text-label-lg uppercase tracking-widest shadow-xl transition-transform duration-button hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+              <span class="material-symbols-outlined text-headline-sm text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;">play_circle</span>
+              <span data-design-text-token="label-lg">Play Memory</span>
+            </button>
+            <span data-design-text-token="label-sm" class="px-gutter-md py-1 rounded-full bg-dark-surface/85 font-label text-label-sm uppercase tracking-widest text-dark-on-surface">Soundtrack gently pauses while you watch</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <button id="video-continue-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm uppercase tracking-wider hover:bg-light-secondary-container transition-colors">
+            <span data-design-text-token="label-sm">Continue Story</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_downward</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 06: THE HIDDEN SURPRISE (SCROLL APPROACH + DISCOVERY)         -->
+    <!-- ===================================================================== -->
+    <section id="chapter-06" data-scene="surprise" class="relative py-chapter px-gutter-lg bg-light-surface-container border-t border-light-outline-variant/50 overflow-hidden">
+      <div class="max-w-2xl mx-auto text-center flex flex-col items-center gap-gutter-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Chapter 06</span>
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">There Is Something Hidden Here</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">As you draw closer, the quiet star begins to glow.</p>
+
+        <button id="secret-star-btn" type="button" aria-label="Reveal hidden birthday message" class="scrub-layer group mt-gutter-sm relative inline-flex items-center justify-center w-20 h-20 rounded-full bg-light-surface border border-soft-gold shadow-sm transition-transform duration-card ease-card hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-display-md text-soft-gold transition-transform duration-card group-hover:rotate-12" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+        </button>
+
+        <p id="scroll-secret-whisper" data-design-text-token="script-lg" class="scrub-layer font-script text-script-lg text-light-primary max-w-md">
+          &#34;Even in quiet moments, you are my favorite thought.&#34;
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 07: THE MIDNIGHT TRANSFORMATION (SCROLL-SCRUBBED ATMOSPHERE)  -->
+    <!-- ===================================================================== -->
+    <section id="chapter-07" data-scene="midnight" class="relative min-h-[1638px] bg-dark-surface text-dark-on-surface overflow-x-clip" data-stitch-vh="min-h-[1638px]===min-h-[160vh]">
+      <!-- Continuous Warm-to-Midnight Transition Veil (Scrubbed 1 -> 0 as you enter) -->
+      <div id="midnight-daylight-veil" class="scrub-layer absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-light-surface-container to-transparent pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Multi-Depth Twinkling Starlight Accents -->
+      <div id="midnight-stars" class="scrub-layer sticky top-0 h-[1024px] pointer-events-none overflow-hidden" aria-hidden="true" data-stitch-vh="h-[1024px]===h-screen">
+        <span class="star-twinkle absolute top-[15%] left-[18%] w-1.5 h-1.5 rounded-full bg-soft-gold/80"></span>
+        <span class="star-twinkle absolute top-[24%] right-[28%] w-1 h-1 rounded-full bg-warm-ivory/70" style="animation-delay: -1.5s;"></span>
+        <span class="star-twinkle absolute top-[35%] right-[20%] w-2 h-2 rounded-full bg-soft-gold/60" style="animation-delay: -3s;"></span>
+        <span class="star-twinkle absolute bottom-[22%] left-[30%] w-1.5 h-1.5 rounded-full bg-muted-blush/60" style="animation-delay: -2.2s;"></span>
+        <span class="hidden md:block star-twinkle absolute bottom-[30%] right-[14%] w-1.5 h-1.5 rounded-full bg-soft-gold/70" style="animation-delay: -0.8s;"></span>
+      </div>
+
+      <div id="midnight-content" class="scrub-layer relative z-10 -mt-[870px] pt-28 pb-chapter px-gutter-lg max-w-2xl mx-auto text-center flex flex-col items-center gap-gutter-lg" data-stitch-vh="-mt-[870px]===-mt-[85vh]">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-primary">Chapter 07 — 22.12.2026</span>
+        <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface text-balance">
+          Happy Birthday, My Beautiful Cina.
+        </h2>
+
+        <div class="flex flex-col gap-gutter-lg text-left md:text-center font-body text-body-lg text-dark-on-surface-variant leading-relaxed">
+          <p class="scrub-layer" data-midnight-line="1" data-design-text-token="body-lg">
+            Di hari lahirmu ini, aku berharap hidup selalu memberikan banyak alasan untukmu tersenyum.
+          </p>
+          <p class="scrub-layer" data-midnight-line="2" data-design-text-token="body-lg">
+            Semoga setiap langkahmu dipenuhi hal-hal baik. Semoga kamu selalu dikelilingi orang-orang yang menyayangimu, diberikan kekuatan ketika menghadapi hal-hal sulit, dan selalu menemukan kebahagiaan bahkan dari hal-hal sederhana.
+          </p>
+          <p class="scrub-layer" data-midnight-line="3" data-design-text-token="body-lg">
+            Aku berharap kamu selalu tumbuh menjadi versi dirimu yang paling bahagia.
+          </p>
+          <p class="scrub-layer font-headline text-headline-sm italic text-dark-primary" data-midnight-line="4" data-design-text-token="headline-sm">
+            Dan semoga masih ada banyak cerita indah yang bisa kita ciptakan bersama.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 08: THE FINAL CINEMATIC LETTER (EMOTIONAL CLIMAX)             -->
+    <!-- ===================================================================== -->
+    <section id="chapter-08" data-scene="finale" class="relative min-h-[1024px] flex items-center justify-center py-chapter px-gutter-lg bg-dark-surface text-dark-on-surface overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div id="final-bg-layer" class="scrub-layer absolute inset-0" data-parallax="0.14">
+        <img src="images/image_9.png" alt="Starlit midnight horizon" loading="eager" class="w-full h-full object-cover opacity-55">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/70 to-dark-surface"></div>
+      </div>
+
+      <!-- Foreground Drifting Petals -->
+      <div id="final-petal-left" class="scrub-layer hidden md:block absolute left-12 top-1/4 w-16 h-16 rounded-full bg-soft-gold/15 border border-soft-gold/25 pointer-events-none" aria-hidden="true"></div>
+      <div id="final-petal-right" class="scrub-layer hidden md:block absolute right-14 bottom-1/3 w-20 h-20 rounded-full bg-dusty-rose/15 border border-dusty-rose/25 pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-2xl mx-auto text-center flex flex-col items-center gap-gutter-lg">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-primary">Chapter 08 — Finale</span>
+        <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+          Our Story Is Still Being Written.
+        </h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant max-w-xl">
+          And I hope there will always be another beautiful page waiting for us.
+        </p>
+
+        <button id="final-letter-btn" type="button" data-magnetic data-component-id="button-midnight" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg uppercase tracking-widest transition-transform duration-button ease-button hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary shadow-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_stories</span>
+          <span data-design-text-token="label-lg">Focus Final Letter</span>
+        </button>
+
+        <!-- Final Unfolded Letter (Reveals progressively with scroll) -->
+        <article id="final-letter-card" class="scrub-layer mt-gutter-md w-full rounded-xl bg-dark-surface-container/95 border border-dark-outline-variant p-gutter-xl md:p-section text-left flex flex-col gap-gutter-md shadow-xl">
+          <p data-design-text-token="headline-sm" class="font-headline text-headline-sm italic text-dark-primary">
+            Untuk Natalia Diana Christy, Cina kesayanganku.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant leading-relaxed">
+            Terima kasih sudah menjadi bagian dari banyak cerita dalam hidupku. Aku mungkin tidak selalu bisa membuat semuanya menjadi sempurna, tetapi aku ingin kamu tahu bahwa setiap momen yang kita lalui memiliki tempat tersendiri dalam ingatanku.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant leading-relaxed">
+            Selamat ulang tahun, Cina. Semoga setiap tahun yang datang membawa lebih banyak kebahagiaan, kesempatan, harapan, dan hal-hal indah untukmu.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant leading-relaxed">
+            Dan kalau suatu hari kamu ingin mengingat kembali semua cerita kecil ini, tempat ini akan selalu menyimpan kenangan yang bisa kamu kunjungi lagi.
+          </p>
+          <div class="pt-gutter-md border-t border-dark-outline-variant/60 flex flex-col gap-gutter-xs">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-primary">FROM BEWOK, WITH LOVE.</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant">FOR CINA, ALWAYS. ♡</p>
+          </div>
+        </article>
+
+        <footer class="pt-gutter-xl flex flex-col items-center gap-gutter-xs text-dark-on-surface-variant">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">Made with love, for Cina.</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm tracking-widest text-dark-primary">22.12.2026 ♡</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PERSISTENT FLOATING MUSIC PLAYER ("OUR LITTLE SOUNDTRACK")            -->
+  <!-- ===================================================================== -->
+  <aside aria-label="Our Little Soundtrack" class="fixed bottom-gutter-md right-gutter-md z-40 flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-surface/95 border border-light-outline-variant shadow-lg backdrop-blur-md">
+    <button id="music-toggle-btn" type="button" aria-label="Play or pause soundtrack" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary transition-transform duration-micro hover:scale-105">
+      <span id="music-play-icon" class="material-symbols-outlined text-title-md">play_arrow</span>
+    </button>
+
+    <div class="flex flex-col pr-gutter-xs">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-primary leading-none">Our Little Soundtrack</span>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight">Made of Memories</span>
+    </div>
+
+    <!-- Animated Waveform -->
+    <div id="music-waveform" class="wave-paused flex items-end gap-0.5 h-4 px-gutter-xs" aria-hidden="true">
+      <span class="wave-bar w-0.5 h-3 bg-light-primary rounded-full"></span>
+      <span class="wave-bar w-0.5 h-4 bg-light-primary rounded-full" style="animation-delay: 0.2s;"></span>
+      <span class="wave-bar w-0.5 h-2.5 bg-light-primary rounded-full" style="animation-delay: 0.4s;"></span>
+      <span class="wave-bar w-0.5 h-3.5 bg-light-primary rounded-full" style="animation-delay: 0.1s;"></span>
+    </div>
+
+    <button id="music-mute-btn" type="button" aria-label="Mute or unmute soundtrack" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-primary transition-colors">
+      <span id="music-mute-icon" class="material-symbols-outlined text-title-md">volume_up</span>
+    </button>
+
+    <input id="music-volume-slider" type="range" min="0" max="100" value="35" aria-label="Soundtrack volume" class="hidden sm:block w-16 accent-burgundy cursor-pointer">
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- UNOBTRUSIVE CINEMATIC STORY CONTROL INTERFACE                         -->
+  <!-- ===================================================================== -->
+  <aside id="story-controls-bar" aria-label="Story Playback Controls" class="fixed bottom-gutter-md left-gutter-md z-40 hidden sm:flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface/95 border border-light-outline-variant shadow-lg backdrop-blur-md">
+    <span id="story-state-badge" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-primary pr-gutter-xs border-r border-light-outline-variant">
+      Sealed Letter
+    </span>
+    <button id="story-pause-resume-btn" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm uppercase tracking-wider transition-transform duration-micro hover:scale-105">
+      <span id="story-pause-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">play_arrow</span>
+      <span id="story-pause-label">Play Story</span>
+    </button>
+    <button id="story-skip-btn" type="button" aria-label="Skip to next scene" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm uppercase tracking-wider hover:bg-light-secondary-container transition-colors">
+      <span>Skip</span>
+      <span class="material-symbols-outlined text-body-md" aria-hidden="true">skip_next</span>
+    </button>
+    <button id="story-replay-btn" type="button" aria-label="Replay story from beginning" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-primary transition-colors">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">replay</span>
+    </button>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS: LOVE NOTE, SECRET SURPRISE, AND GALLERY LIGHTBOX              -->
+  <!-- ===================================================================== -->
+  <dialog id="note-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="note-modal-title" class="rounded-xl bg-light-surface text-light-on-surface border border-light-outline-variant p-gutter-xl max-w-md w-[calc(100%-32px)] shadow-xl">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Little Note</span>
+        <h3 id="note-modal-title" data-design-text-token="script-lg" class="font-script text-script-lg text-light-on-surface mt-gutter-xs"></h3>
+      </div>
+      <button id="note-modal-close" type="button" aria-label="Close note" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-primary-container">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+    <p id="note-modal-body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant leading-relaxed"></p>
+  </dialog>
+
+  <dialog id="surprise-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="surprise-modal-title" class="rounded-xl bg-dark-surface text-dark-on-surface border border-soft-gold/50 p-gutter-xl max-w-md w-[calc(100%-32px)] shadow-xl text-center">
+    <div class="flex flex-col items-center gap-gutter-md">
+      <span class="material-symbols-outlined text-display-md text-soft-gold" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+      <h3 id="surprise-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">You Found It</h3>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant leading-relaxed">
+        Hey, Cina. Kalau kamu menemukan pesan ini, berarti kamu sudah menjelajahi tempat kecil yang aku siapkan dengan penuh cinta. Jangan lupa kalau ada seseorang yang selalu punya banyak alasan untuk bersyukur karena bisa mengenal kamu.
+      </p>
+      <p data-design-text-token="script-lg" class="font-script text-script-lg text-dark-primary">— Bewok ♡</p>
+      <button id="surprise-modal-close" type="button" class="mt-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm uppercase tracking-wider">Keep Exploring</button>
+    </div>
+  </dialog>
+
+  <dialog id="lightbox-modal" aria-label="Photo lightbox" class="rounded-xl bg-dark-surface text-dark-on-surface border border-dark-outline-variant p-gutter-lg max-w-3xl w-[calc(100%-24px)] shadow-2xl">
+    <div class="flex items-center justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <span id="lightbox-category" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-primary"></span>
+        <h3 id="lightbox-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface"></h3>
+      </div>
+      <button id="lightbox-close" type="button" aria-label="Close lightbox" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface hover:bg-dark-primary-container">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </div>
+    <div class="relative rounded-lg overflow-hidden bg-dark-surface-container-low aspect-[4/3] mb-gutter-md">
+      <img id="lightbox-img" src alt class="w-full h-full object-contain">
+    </div>
+    <div class="flex items-center justify-between gap-gutter-md">
+      <p id="lightbox-caption" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant"></p>
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button id="lightbox-prev" type="button" aria-label="Previous photo" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface hover:bg-dark-primary hover:text-dark-on-primary transition-colors">
+          <span class="material-symbols-outlined text-title-md">chevron_left</span>
+        </button>
+        <button id="lightbox-next" type="button" aria-label="Next photo" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface hover:bg-dark-primary hover:text-dark-on-primary transition-colors">
+          <span class="material-symbols-outlined text-title-md">chevron_right</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="839479c092ffc7a0===../../images/gallery_sunlit_hands.jpg|||68e20fca50526771===../../images/gallery_rainy_evening.jpg|||cec9109a013770b0===../../images/memory_beginning.jpg|||1430be217bc8b9e3===../../images/memory_adventures.jpg|||ca330a3ab9c571cd===../../images/memory_little_things.jpg|||2c507c04b9bcbc9d===../../images/memory_keep_days.jpg">
+    // =========================================================================
+    // CENTRALIZED CONTENT CONFIGURATION (Easily Editable)
+    // =========================================================================
+    const WEBSITE_CONTENT = {
+      recipientName: "Natalia Diana Christy",
+      recipientNickname: "Cina",
+      senderName: "Nugi Anugrah",
+      senderNickname: "Bewok",
+      birthDate: "22 December 2005",
+      birthdayDate: "22 December 2026",
+      celebratingAge: 21,
+      musicUrl: "../../public/audio/our-story.mp3",
+      reasons: [
+        { id: "note-1", title: "Your smile.", message: "Senyum kamu selalu punya cara paling tenang untuk membuat hari yang berat terasa jauh lebih ringan." },
+        { id: "note-2", title: "Your little habits.", message: "Kebiasaan-kebiasaan kecilmu yang mungkin tidak kamu sadari, tapi selalu diam-diam aku perhatikan dan aku rindukan." },
+        { id: "note-3", title: "The way you make ordinary days feel special.", message: "Bahkan hari yang paling biasa sekalipun bisa berubah menjadi kenangan yang ingin aku ulang kalau dijalani bersamamu." },
+        { id: "note-4", title: "The comfort of having you around.", message: "Bersamamu, tidak perlu banyak kata untuk merasa pulang dan merasa cukup." },
+        { id: "note-5", title: "The little things that make you, you.", message: "Cara kamu bercerita, cara kamu tertawa, dan cara kamu peduli pada hal-hal sederhana." },
+        { id: "note-6", title: "How you become part of so many of my favorite memories.", message: "Hampir setiap cerita favorit yang aku simpan selalu punya namamu di dalamnya." }
+      ],
+      gallery: [
+        { id: "g1", title: "Sunlit Afternoon", category: "Our Favorite Moments", date: "Golden Hour", image: "https://lh3.googleusercontent.com/aida/ALJJyrDwSlEybeyZp3ZrMEDO3vEFAFh4pZRHowvyYNZ0or4sJdNCzS6qc6qasNCLjxRJ4ZtzAHmZmPrg_1ZdkYUKZC7jZZXqJROSOH1oGv4mEGnY_ie0fjd3tsM3d0t7xnFLoNSpSJ2fXcv4ihb_0LPuKM1JKmlsvAFmOP9m5eG9H-MF8t4cPPXqXbmfWPds6h0x6oyQHUvA7g5LZCOi-2UkLxRPdDnvBnEYKL9O0sra6pYPp_Jp0TY7CEqoSx-pQVOH", caption: "Two shadows walking side by side in warm afternoon light." },
+        { id: "g2", title: "Rainy Evening Warmth", category: "Random Memories", date: "Quiet Night", image: "https://lh3.googleusercontent.com/aida/ALJJyrDhrhEcrkNavHyItI7Jo0POtqWN7OMCT1VA4-twbPcwY-D_edk5HO0uFMyH2SciRftd4qsEdDLtS6K2hYsfs_voVsst2a4TE9uWm096CDFdXiK1BEve13-2HXolJ0v-s0NXQxTaxlsYMINThMOTFAtUJOsSKE2DGI8yCVH-MRI9e3x4qcG9wdloApJgFUs-ZlIbQl5nr699A1ebmN8VJGz35E9PNSIbDqRrOVBEEdHO_IcbDU_Kj5vybSP6rDsCvw", caption: "Warm amber lights outside the window while time slowed down." },
+        { id: "g3", title: "Morning Coffee Notes", category: "Beautiful Days", date: "Simple Start", image: "https://lh3.googleusercontent.com/aida/ALJJyrCYZ-JmNbbB7eqhQk-BHvhbsxcSSrYWs-j4bkBBEKA4TSCBtDNOhnMhk3hgAct-k3FcOmT1iPM4iQrxE8IWeKZWJHPmQv0BIh-VtAIMVHICiAja18O2-WCe8X1mPR4iMeFMCwOeXYZ-TZQiyuFiafeokQi643MMZqEfAdN3I_zfsO65lxEaVn4rmpk5_F-RiNAXKyTQc8tpMbiEwcmcmZPWeO2OmZ11g0ql5X0v4Z1eO83dyhoFv3N0qA", caption: "Two cups on a sunlit table, and a conversation that lingered." },
+        { id: "g4", title: "Coastal Horizon", category: "Little Adventures", date: "Open Road", image: "https://lh3.googleusercontent.com/aida/ALJJyrBFGZBAUhGOBpAw37Lb0B20Zs0eGhkrwuoOQm1jEHEGtWGohkL_Mw08xtK5bTdeXYJzjNWoCDm5WyZH7cqy3mwLjqib7rkVRwo3hnIllACwk4HxacOM61RVo9Z-I5WpDi04Yksh3f6eW5UvrC6gmtbIr8TmWHJcekayYWuJpYCwXisBl84OR2NgGJUgcxeZt1EFiUC99r2pf083uwVchzAfrTr3IySa_VLX7a7L_bJst3cxfyJRIyXU3dWt", caption: "Chasing quiet horizons and collecting moments along the way." },
+        { id: "g5", title: "Pressed Petals & Film", category: "Random Memories", date: "Keepsake", image: "https://lh3.googleusercontent.com/aida/ALJJyrD75yyyyYkFu8gHwgixdJw5bK7PYH4bqwtI20I5OGnovUiXC5XiyGf3ERDNHvQgoA8sifRpRmMIdyj9sa_8GfZEwxnEoRIy4sAIBZYodZMDkcrlxXgCFElKfM_0O0A32kux_WDE6E_24D7uW4Hu4_7Llvj52UGPZPUWkFlhBsTnIROgf7vDyW0SvW7s8IC9d2aQ9T6j_2r7QdPgkv-Ko_Bbu6mVdZlnyp-ozlZ-s4SgxWJTDKXIhTrNMo8Q1Rqh", caption: "Little fragments of days I never want to forget." },
+        { id: "g6", title: "Evening Walk", category: "Our Favorite Moments", date: "Sunset", image: "https://lh3.googleusercontent.com/aida/ALJJyrCxQ581HCGuri6OpPfMLatYk4H_ZFTotNUyGP-esvvs3jhxTm0NRj4t7G7k6O3-nCarazYpgNma3ULpjuT4JthNSTa_EBvs4BOpNPQ7G_V3Caum4rNC7i5K4Ku3icNplonnH6WzAG9ENHLV0olpO15ZP2F6-zjIlfkReJ1fdpetc_Qa7RArXfyVECx2nmh0PPybtDS_Vv5ZVwzXBcVDd-HDbNhut9I1T1XFPvWuJWB0MK038czKqldbrzE", caption: "Walking slowly under warm trees as the sky turned to gold." }
+      ]
+    };
+
+    // =========================================================================
+    // PERSISTENT SOUNDTRACK ENGINE (HTML5 Audio + Gentle Felt Piano Fallback)
+    // =========================================================================
+    (function initSoundtrack() {
+      const playBtn = document.getElementById("music-toggle-btn");
+      const playIcon = document.getElementById("music-play-icon");
+      const muteBtn = document.getElementById("music-mute-btn");
+      const muteIcon = document.getElementById("music-mute-icon");
+      const volumeSlider = document.getElementById("music-volume-slider");
+      const waveform = document.getElementById("music-waveform");
+
+      let isPlaying = false;
+      let isMuted = false;
+      let targetVolume = 0.35;
+      try {
+        const savedVol = localStorage.getItem("universe_volume");
+        if (savedVol !== null) targetVolume = Math.min(1, Math.max(0, parseFloat(savedVol)));
+      } catch (e) {}
+      volumeSlider.value = Math.round(targetVolume * 100);
+
+      // Web Audio soft felt-piano fallback if local MP3 is not yet uploaded
+      let audioCtx = null;
+      let masterGain = null;
+      let loopTimer = null;
+      const htmlAudio = new Audio(WEBSITE_CONTENT.musicUrl);
+      htmlAudio.loop = true;
+      htmlAudio.volume = 0;
+      let useSynthFallback = false;
+
+      htmlAudio.addEventListener("error", () => {
+        useSynthFallback = true;
+      });
+
+      function playPianoNote(freq, time, duration) {
+        if (!audioCtx || !masterGain) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.exponentialRampToValueAtTime(0.18, time + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(time);
+        osc.stop(time + duration + 0.05);
+      }
+
+      function startSynthLoop() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const vol = isMuted ? 0.0001 : Math.max(0.0001, targetVolume * 0.6);
+        masterGain.gain.exponentialRampToValueAtTime(vol, audioCtx.currentTime + 1.8);
+
+        const progression = [261.63, 329.63, 392.00, 493.88, 220.00, 261.63, 329.63, 392.00];
+        let step = 0;
+        if (loopTimer) clearInterval(loopTimer);
+        playPianoNote(progression[0], audioCtx.currentTime + 0.05, 2.8);
+        loopTimer = setInterval(() => {
+          if (!isPlaying || !audioCtx) return;
+          step = (step + 1) % progression.length;
+          playPianoNote(progression[step], audioCtx.currentTime + 0.05, 2.6);
+        }, 1600);
+      }
+
+      function updateUI() {
+        playIcon.textContent = isPlaying ? "pause" : "play_arrow";
+        muteIcon.textContent = isMuted ? "volume_off" : "volume_up";
+        waveform.classList.toggle("wave-paused", !isPlaying || isMuted);
+      }
+
+      window.startUniverseMusic = function () {
+        if (isPlaying) return;
+        isPlaying = true;
+        updateUI();
+        if (!useSynthFallback) {
+          htmlAudio.play().then(() => {
+            let v = 0;
+            const fade = setInterval(() => {
+              v = Math.min(targetVolume, v + 0.03);
+              htmlAudio.volume = isMuted ? 0 : v;
+              if (v >= targetVolume) clearInterval(fade);
+            }, 90);
+          }).catch(() => {
+            useSynthFallback = true;
+            startSynthLoop();
+          });
+        } else {
+          startSynthLoop();
+        }
+      };
+
+      window.duckUniverseMusic = function (duck) {
+        const factor = duck ? 0.45 : 1;
+        if (!useSynthFallback && !htmlAudio.paused) {
+          htmlAudio.volume = isMuted ? 0 : targetVolume * factor;
+        } else if (audioCtx && masterGain) {
+          const vol = isMuted ? 0.0001 : Math.max(0.0001, targetVolume * 0.6 * factor);
+          masterGain.gain.exponentialRampToValueAtTime(vol, audioCtx.currentTime + 0.6);
+        }
+      };
+
+      playBtn.addEventListener("click", () => {
+        if (!isPlaying) {
+          window.startUniverseMusic();
+        } else {
+          isPlaying = false;
+          if (!useSynthFallback) htmlAudio.pause();
+          if (loopTimer) clearInterval(loopTimer);
+          if (audioCtx && masterGain) masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.4);
+          updateUI();
+        }
+      });
+
+      muteBtn.addEventListener("click", () => {
+        isMuted = !isMuted;
+        if (!useSynthFallback) htmlAudio.volume = isMuted ? 0 : targetVolume;
+        if (audioCtx && masterGain) {
+          const vol = isMuted ? 0.0001 : Math.max(0.0001, targetVolume * 0.6);
+          masterGain.gain.exponentialRampToValueAtTime(vol, audioCtx.currentTime + 0.25);
+        }
+        updateUI();
+      });
+
+      volumeSlider.addEventListener("input", (e) => {
+        targetVolume = parseInt(e.target.value, 10) / 100;
+        isMuted = targetVolume === 0;
+        try { localStorage.setItem("universe_volume", String(targetVolume)); } catch (err) {}
+        if (!useSynthFallback) htmlAudio.volume = isMuted ? 0 : targetVolume;
+        if (audioCtx && masterGain) {
+          const vol = isMuted ? 0.0001 : Math.max(0.0001, targetVolume * 0.6);
+          masterGain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        }
+        updateUI();
+      });
+    })();
+
+    // =========================================================================
+    // SCROLL-DRIVEN CINEMATIC STORYTELLING ENGINE (REVERSIBLE & SCRUBBED)
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isDesktop = () => window.innerWidth >= 768;
+      const clamp01 = (v) => Math.min(1, Math.max(0, v));
+      const lerp = (a, b, t) => a + (b - a) * clamp01(t);
+
+      // Helper: progress 0..1 across a sticky/pinned track
+      function getStickyProgress(el) {
+        if (!el) return 0;
+        const rect = el.getBoundingClientRect();
+        const scrollable = el.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return 0;
+        return clamp01(-rect.top / scrollable);
+      }
+
+      // Helper: progress 0..1 as an element passes through viewport
+      function getPassProgress(el) {
+        if (!el) return 0;
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight;
+        return clamp01((vh - rect.top) / (vh + rect.height));
+      }
+
+      // 1. CINEMATIC AUTOPLAY ENGINE, "OPEN MY LETTER" TRIGGER & VIDEO MEMORY STATE MACHINE
+      const openMyLetterBtn = document.getElementById("open-my-letter-btn");
+      const manualBrowseBtn = document.getElementById("manual-browse-btn");
+      const entrySeal = document.getElementById("entry-wax-seal");
+      const replayBtn = document.getElementById("replay-opening-btn");
+
+      const storyPauseBtn = document.getElementById("story-pause-resume-btn");
+      const storyPauseIcon = document.getElementById("story-pause-icon");
+      const storyPauseLabel = document.getElementById("story-pause-label");
+      const storySkipBtn = document.getElementById("story-skip-btn");
+      const storyReplayBtn = document.getElementById("story-replay-btn");
+      const storyStateBadge = document.getElementById("story-state-badge");
+
+      const sceneOrder = [
+        "chapter-01",
+        "chapter-02",
+        "chapter-03",
+        "chapter-04",
+        "chapter-05",
+        "chapter-05-video",
+        "chapter-06",
+        "chapter-07",
+        "chapter-08"
+      ];
+
+      let storyMode = "sealed"; // 'sealed' | 'autoplay' | 'paused' | 'video-hold' | 'video-playing' | 'manual' | 'ended'
+      let autoScrollRaf = null;
+      let lastAutoTime = 0;
+      let isProgrammaticScroll = false;
+      let videoHoldCompleted = false;
+
+      function updateStoryControlsUI() {
+        const map = {
+          "sealed": { badge: "Sealed Letter", icon: "play_arrow", label: "Play Story" },
+          "autoplay": { badge: "Autoplay", icon: "pause", label: "Pause Story" },
+          "paused": { badge: "Paused", icon: "play_arrow", label: "Resume Story" },
+          "video-hold": { badge: "Video Memory", icon: "play_arrow", label: "Resume After" },
+          "video-playing": { badge: "Watching Video", icon: "pause", label: "Paused" },
+          "manual": { badge: "Manual", icon: "play_arrow", label: "Resume Story" },
+          "ended": { badge: "Fin ♡", icon: "replay", label: "Replay" }
+        };
+        const cfg = map[storyMode] || map.paused;
+        if (storyStateBadge) storyStateBadge.textContent = cfg.badge;
+        if (storyPauseIcon) storyPauseIcon.textContent = cfg.icon;
+        if (storyPauseLabel) storyPauseLabel.textContent = cfg.label;
+      }
+
+      function stopAutoScroll(newMode) {
+        if (autoScrollRaf) {
+          cancelAnimationFrame(autoScrollRaf);
+          autoScrollRaf = null;
+        }
+        if (newMode) storyMode = newMode;
+        updateStoryControlsUI();
+      }
+
+      const chVideoSection = document.getElementById("chapter-05-video");
+
+      function autoScrollStep(now) {
+        if (storyMode !== "autoplay" || prefersReducedMotion) return;
+        if (!lastAutoTime) lastAutoTime = now;
+        const dt = Math.min(0.05, (now - lastAutoTime) / 1000);
+        lastAutoTime = now;
+
+        // Check if we reached the Special Video Memory scene (pause story automatically)
+        if (!videoHoldCompleted && chVideoSection) {
+          const vRect = chVideoSection.getBoundingClientRect();
+          if (vRect.top <= window.innerHeight * 0.28 && vRect.bottom >= window.innerHeight * 0.5) {
+            stopAutoScroll("video-hold");
+            return;
+          }
+        }
+
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (window.scrollY >= maxScroll - 2) {
+          stopAutoScroll("ended");
+          return;
+        }
+
+        // Gentle, readable cinematic scroll pace (~72 px/sec)
+        const speedPxPerSec = isDesktop() ? 76 : 64;
+        isProgrammaticScroll = true;
+        window.scrollTo({ top: Math.min(maxScroll, window.scrollY + speedPxPerSec * dt), behavior: "instant" });
+        requestAnimationFrame(() => { isProgrammaticScroll = false; });
+        autoScrollRaf = requestAnimationFrame(autoScrollStep);
+      }
+
+      function startAutoplay() {
+        if (prefersReducedMotion) {
+          storyMode = "manual";
+          updateStoryControlsUI();
+          return;
+        }
+        storyMode = "autoplay";
+        lastAutoTime = 0;
+        updateStoryControlsUI();
+        if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+        autoScrollRaf = requestAnimationFrame(autoScrollStep);
+      }
+
+      // MAIN TRIGGER: "Open My Letter"
+      openMyLetterBtn.addEventListener("click", () => {
+        window.startUniverseMusic();
+        if (entrySeal) entrySeal.style.transform = "scale(1.15) rotate(8deg)";
+        startAutoplay();
+      });
+
+      manualBrowseBtn.addEventListener("click", () => {
+        window.startUniverseMusic();
+        stopAutoScroll("manual");
+        document.getElementById("chapter-02").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Pause / Resume / Replay Controls
+      storyPauseBtn.addEventListener("click", () => {
+        if (storyMode === "autoplay") {
+          stopAutoScroll("paused");
+        } else if (storyMode === "ended") {
+          videoHoldCompleted = false;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          setTimeout(startAutoplay, 500);
+        } else if (storyMode === "sealed") {
+          window.startUniverseMusic();
+          startAutoplay();
+        } else {
+          window.startUniverseMusic();
+          startAutoplay();
+        }
+      });
+
+      storySkipBtn.addEventListener("click", () => {
+        const y = window.scrollY + window.innerHeight * 0.35;
+        let nextId = sceneOrder[sceneOrder.length - 1];
+        for (const id of sceneOrder) {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop > y) {
+            nextId = id;
+            break;
+          }
+        }
+        const wasAuto = storyMode === "autoplay";
+        if (wasAuto) stopAutoScroll("paused");
+        document.getElementById(nextId).scrollIntoView({ behavior: "smooth" });
+        if (wasAuto) setTimeout(startAutoplay, 650);
+      });
+
+      function replayEntireStory() {
+        videoHoldCompleted = false;
+        stopAutoScroll("sealed");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      replayBtn.addEventListener("click", replayEntireStory);
+      storyReplayBtn.addEventListener("click", replayEntireStory);
+
+      // Respect manual user scroll/wheel/touch input immediately (never fight user input)
+      const pauseOnUserInput = () => {
+        if (!isProgrammaticScroll && storyMode === "autoplay") {
+          stopAutoScroll("manual");
+        }
+      };
+      window.addEventListener("wheel", pauseOnUserInput, { passive: true });
+      window.addEventListener("touchmove", pauseOnUserInput, { passive: true });
+      window.addEventListener("keydown", (e) => {
+        if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Space"].includes(e.code)) {
+          pauseOnUserInput();
+        }
+      });
+
+      // VIDEO MEMORY PAUSE, PLAY, AND AUTO-RESUME CONTROLLER
+      const memoryVideo = document.getElementById("memory-video");
+      const videoPosterOverlay = document.getElementById("video-poster-overlay");
+      const videoPlayBtn = document.getElementById("video-play-btn");
+      const videoContinueBtn = document.getElementById("video-continue-btn");
+      const videoFallbackStage = document.getElementById("video-fallback-stage");
+      const videoFallbackImg = document.getElementById("video-fallback-img");
+      const videoFallbackProgress = document.getElementById("video-fallback-progress");
+      const videoFallbackPauseBtn = document.getElementById("video-fallback-pause-btn");
+
+      let fallbackTimer = null;
+      let fallbackElapsed = 0;
+      let fallbackPaused = false;
+      const fallbackDuration = 6000;
+
+      function completeVideoAndResumeStory() {
+        videoHoldCompleted = true;
+        window.duckUniverseMusic(false);
+        videoFallbackStage.hidden = true;
+        videoPosterOverlay.hidden = false;
+        startAutoplay();
+      }
+
+      function startFallbackReel() {
+        videoPosterOverlay.hidden = true;
+        videoFallbackStage.hidden = false;
+        fallbackElapsed = 0;
+        fallbackPaused = false;
+        videoFallbackPauseBtn.textContent = "Pause Reel";
+        videoFallbackImg.style.transform = "scale(1.08)";
+        if (fallbackTimer) clearInterval(fallbackTimer);
+        fallbackTimer = setInterval(() => {
+          if (fallbackPaused) return;
+          fallbackElapsed += 100;
+          const ratio = clamp01(fallbackElapsed / fallbackDuration);
+          videoFallbackProgress.style.transform = `scaleX(${ratio})`;
+          if (fallbackElapsed >= fallbackDuration) {
+            clearInterval(fallbackTimer);
+            fallbackTimer = null;
+            completeVideoAndResumeStory();
+          }
+        }, 100);
+      }
+
+      videoFallbackPauseBtn.addEventListener("click", () => {
+        fallbackPaused = !fallbackPaused;
+        videoFallbackPauseBtn.textContent = fallbackPaused ? "Resume Reel" : "Pause Reel";
+        stopAutoScroll(fallbackPaused ? "video-hold" : "video-playing");
+      });
+
+      videoPlayBtn.addEventListener("click", () => {
+        stopAutoScroll("video-playing");
+        window.duckUniverseMusic(true);
+        videoPosterOverlay.hidden = true;
+        memoryVideo.controls = true;
+        memoryVideo.play().catch(() => {
+          // Graceful fallback if local MP4 asset is not uploaded yet
+          startFallbackReel();
+        });
+      });
+
+      memoryVideo.addEventListener("pause", () => {
+        if (!memoryVideo.ended && storyMode === "video-playing") {
+          stopAutoScroll("video-hold");
+        }
+      });
+
+      memoryVideo.addEventListener("play", () => {
+        stopAutoScroll("video-playing");
+        window.duckUniverseMusic(true);
+      });
+
+      memoryVideo.addEventListener("ended", () => {
+        completeVideoAndResumeStory();
+      });
+
+      videoContinueBtn.addEventListener("click", () => {
+        if (!memoryVideo.paused) memoryVideo.pause();
+        if (fallbackTimer) { clearInterval(fallbackTimer); fallbackTimer = null; }
+        completeVideoAndResumeStory();
+      });
+
+      const ch2El = document.getElementById("chapter-02");
+      document.getElementById("open-letter-btn").addEventListener("click", () => {
+        const targetTop = ch2El.offsetTop + Math.max(0, (ch2El.offsetHeight - window.innerHeight) * 0.68);
+        window.scrollTo({ top: targetTop, behavior: "smooth" });
+      });
+      document.getElementById("close-letter-btn").addEventListener("click", () => {
+        window.scrollTo({ top: ch2El.offsetTop, behavior: "smooth" });
+      });
+
+      // 2. Mobile Navigation Drawer
+      const mobileToggle = document.getElementById("mobile-menu-toggle");
+      const mobileDrawer = document.getElementById("mobile-nav-drawer");
+      mobileToggle.addEventListener("click", () => {
+        mobileDrawer.hidden = !mobileDrawer.hidden;
+      });
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => { mobileDrawer.hidden = true; });
+      });
+
+      // 3. Chapter 04 Floating Love Notes (Scroll-focused + optional modal)
+      const notesGrid = document.getElementById("love-notes-grid");
+      const noteModal = document.getElementById("note-modal");
+      const noteTitle = document.getElementById("note-modal-title");
+      const noteBody = document.getElementById("note-modal-body");
+      const rotations = [-1.5, 1.2, -2, 1.4, -1.2, 1.8];
+      const noteCards = [];
+
+      WEBSITE_CONTENT.reasons.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("data-component-id", "card-interactive-2");
+        card.setAttribute("data-component-type", "card");
+        card.setAttribute("data-component-variant", "interactive");
+        card.dataset.baseRotate = String(rotations[idx % rotations.length]);
+        card.className = "note-card scrub-layer h-full rounded-md bg-light-surface p-gutter-lg border border-light-outline-variant shadow-sm cursor-pointer transition-shadow duration-card ease-card hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary flex flex-col justify-between gap-gutter-md";
+        card.innerHTML = `
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Note 0${idx + 1}</span>
+            <h3 data-design-text-token="script-lg" class="font-script text-script-lg text-light-on-surface mt-gutter-xs">${item.title}</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-sm leading-relaxed">${item.message}</p>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-primary">Tap to focus →</span>
+        `;
+        const openNote = () => {
+          notesGrid.classList.add("notes-dimmed");
+          noteTitle.textContent = item.title;
+          noteBody.textContent = item.message;
+          noteModal.showModal();
+        };
+        card.addEventListener("click", openNote);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openNote(); }
+        });
+        notesGrid.appendChild(card);
+        noteCards.push(card);
+      });
+
+      const closeNoteModal = () => {
+        notesGrid.classList.remove("notes-dimmed");
+        noteModal.close();
+      };
+      document.getElementById("note-modal-close").addEventListener("click", closeNoteModal);
+      noteModal.addEventListener("click", (e) => { if (e.target === noteModal) closeNoteModal(); });
+      noteModal.addEventListener("close", () => notesGrid.classList.remove("notes-dimmed"));
+
+      // 4. Chapter 05 Cinematic Gallery (Horizontal Scroll Track on Desktop + Vertical on Mobile)
+      const galleryGrid = document.getElementById("gallery-grid");
+      const galleryViewport = document.getElementById("gallery-viewport");
+      const lightboxModal = document.getElementById("lightbox-modal");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxTitle = document.getElementById("lightbox-title");
+      const lightboxCategory = document.getElementById("lightbox-category");
+      const lightboxCaption = document.getElementById("lightbox-caption");
+      let activeGalleryItems = [...WEBSITE_CONTENT.gallery];
+      let galleryCards = [];
+      let currentLightboxIdx = 0;
+
+      function renderGallery(filter) {
+        activeGalleryItems = filter === "all"
+          ? [...WEBSITE_CONTENT.gallery]
+          : WEBSITE_CONTENT.gallery.filter((g) => g.category === filter);
+
+        galleryGrid.innerHTML = "";
+        galleryCards = [];
+        activeGalleryItems.forEach((item, idx) => {
+          const card = document.createElement("article");
+          card.setAttribute("data-component-id", "card-elevated");
+          card.setAttribute("data-component-type", "card");
+          card.setAttribute("data-component-variant", "elevated");
+          card.className = "scrub-layer h-full md:w-[340px] md:shrink-0 rounded-md bg-light-surface-container-low p-gutter-md border border-light-outline-variant shadow-sm cursor-pointer flex flex-col justify-between gap-gutter-sm";
+          card.innerHTML = `
+            <div class="w-full aspect-[4/3] rounded-sm overflow-hidden bg-light-secondary-container">
+              <img src="${item.image}" alt="${item.title}" loading="eager" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">${item.category}</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mt-gutter-xs">${item.title}</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs text-balance">${item.caption}</p>
+            </div>
+          `;
+          card.addEventListener("click", () => openLightbox(idx));
+          galleryGrid.appendChild(card);
+          galleryCards.push(card);
+        });
+        updateCinematicScroll();
+      }
+
+      function openLightbox(idx) {
+        currentLightboxIdx = idx;
+        const item = activeGalleryItems[currentLightboxIdx];
+        if (!item) return;
+        lightboxImg.src = item.image;
+        lightboxImg.alt = item.title;
+        lightboxTitle.textContent = item.title;
+        lightboxCategory.textContent = `${item.category} — ${item.date}`;
+        lightboxCaption.textContent = item.caption;
+        if (!lightboxModal.open) lightboxModal.showModal();
+      }
+
+      document.querySelectorAll(".gallery-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".gallery-filter-btn").forEach((b) => {
+            b.classList.remove("bg-light-primary", "text-light-on-primary");
+            b.classList.add("bg-light-surface-container", "text-light-on-surface-variant");
+          });
+          btn.classList.remove("bg-light-surface-container", "text-light-on-surface-variant");
+          btn.classList.add("bg-light-primary", "text-light-on-primary");
+          renderGallery(btn.dataset.filter);
+        });
+      });
+
+      const showPrevPhoto = () => openLightbox((currentLightboxIdx - 1 + activeGalleryItems.length) % activeGalleryItems.length);
+      const showNextPhoto = () => openLightbox((currentLightboxIdx + 1) % activeGalleryItems.length);
+      document.getElementById("lightbox-prev").addEventListener("click", showPrevPhoto);
+      document.getElementById("lightbox-next").addEventListener("click", showNextPhoto);
+      document.getElementById("lightbox-close").addEventListener("click", () => lightboxModal.close());
+      lightboxModal.addEventListener("click", (e) => { if (e.target === lightboxModal) lightboxModal.close(); });
+      document.addEventListener("keydown", (e) => {
+        if (!lightboxModal.open) return;
+        if (e.key === "ArrowLeft") showPrevPhoto();
+        if (e.key === "ArrowRight") showNextPhoto();
+      });
+
+      // Touch swipe support for mobile Lightbox
+      let touchStartX = 0;
+      lightboxModal.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      lightboxModal.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 48) {
+          if (diff > 0) showPrevPhoto();
+          else showNextPhoto();
+        }
+      }, { passive: true });
+
+      // 5. Chapter 06 Secret Star Modal
+      const surpriseModal = document.getElementById("surprise-modal");
+      const starBtn = document.getElementById("secret-star-btn");
+      starBtn.addEventListener("click", () => {
+        surpriseModal.showModal();
+      });
+      document.getElementById("surprise-modal-close").addEventListener("click", () => surpriseModal.close());
+      surpriseModal.addEventListener("click", (e) => { if (e.target === surpriseModal) surpriseModal.close(); });
+
+      // 6. Chapter 08 Final Letter Focus Shortcut + Gentle Music Ducking
+      const finalBtn = document.getElementById("final-letter-btn");
+      const finalCard = document.getElementById("final-letter-card");
+      finalBtn.addEventListener("click", () => {
+        window.duckUniverseMusic(true);
+        finalCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      // 7. Secondary Magnetic Hover for Desktop Buttons (Optional Enhancement Only)
+      if (!prefersReducedMotion) {
+        document.querySelectorAll("[data-magnetic]").forEach((btn) => {
+          btn.addEventListener("mousemove", (e) => {
+            if (!isDesktop()) return;
+            const rect = btn.getBoundingClientRect();
+            const dx = (e.clientX - rect.left - rect.width / 2) * 0.12;
+            const dy = (e.clientY - rect.top - rect.height / 2) * 0.12;
+            btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+          });
+          btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
+        });
+      }
+
+      // 8. Active Chapter Indicator & Off-Screen Ambient Pause
+      const navLinks = document.querySelectorAll("[data-nav]");
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-offscreen", !entry.isIntersecting);
+          if (entry.isIntersecting) {
+            navLinks.forEach((link) => {
+              const active = link.dataset.nav === entry.target.id;
+              link.classList.toggle("bg-light-primary-container", active);
+              link.classList.toggle("text-light-on-primary-container", active);
+            });
+          }
+        });
+      }, { threshold: 0.2 });
+      document.querySelectorAll("main > section").forEach((sec) => sectionObserver.observe(sec));
+
+      // 9. UNIFIED SCROLL-SCRUBBED & PINNED CINEMATIC ENGINE (rAF-throttled)
+      const progressBar = document.getElementById("reading-progress");
+      const ch1 = document.getElementById("chapter-01");
+      const heroBg = document.getElementById("hero-bg-layer");
+      const heroParticles = document.getElementById("hero-particles");
+      const heroContent = document.getElementById("hero-content");
+      const petalsLeft = document.getElementById("hero-petals-left");
+      const petalsRight = document.getElementById("hero-petals-right");
+      const heroVeil = document.getElementById("hero-transition-veil");
+
+      const envGlow = document.getElementById("envelope-light-glow");
+      const envWrapper = document.getElementById("envelope-wrapper");
+      const envFlap = document.getElementById("envelope-flap");
+      const waxSeal = document.getElementById("wax-seal");
+      const envOpened = document.getElementById("envelope-opened");
+      const letterLines = document.getElementById("letter-body-lines");
+
+      const ch3 = document.getElementById("chapter-03");
+      const shot1Media = document.querySelector('[data-shot-media="1"]');
+      const shot1Text = document.querySelector('[data-shot-text="1"]');
+      const shot1Petal = document.querySelector('[data-shot-petal="1"]');
+      const shot2Media = document.querySelector('[data-shot-media="2"]');
+      const shot2Text = document.querySelector('[data-shot-text="2"]');
+      const shot3Media = document.querySelector('[data-shot-media="3"]');
+      const shot3BgL = document.querySelector('[data-shot-bg-left="3"]');
+      const shot3BgR = document.querySelector('[data-shot-bg-right="3"]');
+      const shot3Text = document.querySelector('[data-shot-text="3"]');
+      const shot4Media = document.querySelector('[data-shot-media="4"]');
+      const shot4Text = document.querySelector('[data-shot-text="4"]');
+      const shot5Media = document.querySelector('[data-shot-media="5"]');
+      const shot5Text = document.querySelector('[data-shot-text="5"]');
+
+      const ch4 = document.getElementById("chapter-04");
+      const ch5 = document.getElementById("chapter-05");
+      const ch6 = document.getElementById("chapter-06");
+      const secretWhisper = document.getElementById("scroll-secret-whisper");
+
+      const ch7 = document.getElementById("chapter-07");
+      const midnightVeil = document.getElementById("midnight-daylight-veil");
+      const midnightStars = document.getElementById("midnight-stars");
+      const midnightLines = Array.from(document.querySelectorAll("[data-midnight-line]"));
+
+      const ch8 = document.getElementById("chapter-08");
+      const finalBg = document.getElementById("final-bg-layer");
+      const finalPetalL = document.getElementById("final-petal-left");
+      const finalPetalR = document.getElementById("final-petal-right");
+
+      let ticking = false;
+
+      function updateCinematicScroll() {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const globalRatio = maxScroll > 0 ? clamp01(window.scrollY / maxScroll) : 0;
+        progressBar.style.transform = `scaleX(${globalRatio})`;
+
+        if (prefersReducedMotion) {
+          ticking = false;
+          return;
+        }
+
+        const desktop = isDesktop();
+        const depthScale = desktop ? 1 : 0.45;
+
+        // CHAPTER 01: Pinned Opening Film Sequence (0 -> 1)
+        const p1 = getStickyProgress(ch1);
+        heroBg.style.transform = `scale(${lerp(1, 1.18, p1).toFixed(4)}) translate3d(0, ${lerp(0, -24 * depthScale, p1).toFixed(1)}px, 0)`;
+        heroParticles.style.transform = `translate3d(0, ${lerp(0, -60 * depthScale, p1).toFixed(1)}px, 0)`;
+        heroContent.style.opacity = String(lerp(1, 0, p1 / 0.65).toFixed(3));
+        heroContent.style.transform = `translate3d(0, ${lerp(0, -40, p1).toFixed(1)}px, 0) scale(${lerp(1, 0.94, p1).toFixed(4)})`;
+        if (petalsLeft) petalsLeft.style.transform = `translate3d(${lerp(0, -90, p1).toFixed(1)}px, ${lerp(0, -35, p1).toFixed(1)}px, 0) rotate(${lerp(0, -18, p1).toFixed(1)}deg)`;
+        if (petalsRight) petalsRight.style.transform = `translate3d(${lerp(0, 90, p1).toFixed(1)}px, ${lerp(0, 40, p1).toFixed(1)}px, 0) rotate(${lerp(0, 22, p1).toFixed(1)}deg)`;
+        heroVeil.style.opacity = String(lerp(0, 1, (p1 - 0.65) / 0.35).toFixed(3));
+
+        // CHAPTER 02: Pinned 3D Envelope Sequence (0 -> 1)
+        const p2 = getStickyProgress(ch2El);
+        envGlow.style.transform = `scale(${lerp(0.8, 1.3, p2).toFixed(3)})`;
+        envWrapper.style.transform = `translate3d(0, ${lerp(36 * depthScale, 0, p2 / 0.3).toFixed(1)}px, 0) scale(${lerp(0.9, 1, p2 / 0.3).toFixed(4)})`;
+        waxSeal.style.transform = `scale(${lerp(1, 1.18, (p2 - 0.15) / 0.25).toFixed(3)})`;
+        waxSeal.style.opacity = String(lerp(1, 0.25, (p2 - 0.25) / 0.25).toFixed(3));
+        envFlap.style.transform = `rotateX(${lerp(0, 180, (p2 - 0.2) / 0.35).toFixed(1)}deg)`;
+        const letterT = clamp01((p2 - 0.4) / 0.4);
+        envOpened.style.opacity = "1";
+        envOpened.style.transform = `translate3d(0, ${lerp(56 * depthScale, 0, letterT).toFixed(1)}px, 0) scale(${lerp(0.95, 1, letterT).toFixed(4)})`;
+        letterLines.style.opacity = "1";
+        letterLines.style.transform = `translate3d(0, ${lerp(18 * depthScale, 0, (p2 - 0.55) / 0.3).toFixed(1)}px, 0)`;
+
+        // CHAPTER 03: Cinematic Memory Film (Distinct Choreography Per Shot)
+        if (shot1Media) {
+          const s1 = getPassProgress(shot1Media);
+          const inset = lerp(12, 0, s1 * 2);
+          shot1Media.style.clipPath = `inset(${inset.toFixed(1)}% 0 ${inset.toFixed(1)}% 0 round 12px)`;
+          shot1Media.style.transform = `scale(${lerp(1.08, 1, s1 * 1.8).toFixed(4)})`;
+          shot1Text.style.transform = `translate3d(0, ${lerp(28 * depthScale, -16 * depthScale, s1).toFixed(1)}px, 0)`;
+          if (shot1Petal) shot1Petal.style.transform = `translate3d(${lerp(-20, 48, s1).toFixed(1)}px, ${lerp(20, -40, s1).toFixed(1)}px, 0)`;
+        }
+        if (shot2Media) {
+          const s2 = getPassProgress(shot2Media);
+          shot2Media.style.transform = `translate3d(${lerp(42 * depthScale, 0, s2 * 2).toFixed(1)}px, 0, 0) scale(${lerp(0.96, 1.02, s2).toFixed(4)})`;
+          shot2Text.style.transform = `translate3d(${lerp(-28 * depthScale, 0, s2 * 2).toFixed(1)}px, 0, 0)`;
+        }
+        if (shot3Media) {
+          const s3 = getPassProgress(shot3Media);
+          shot3Media.style.transform = `scale(${lerp(0.92, 1.04, s3 * 1.5).toFixed(4)})`;
+          if (shot3BgL) shot3BgL.style.transform = `translate3d(${lerp(-18, -36, s3).toFixed(1)}px, ${lerp(24, -24, s3).toFixed(1)}px, 0) rotate(${lerp(-4, -8, s3).toFixed(1)}deg)`;
+          if (shot3BgR) shot3BgR.style.transform = `translate3d(${lerp(18, 36, s3).toFixed(1)}px, ${lerp(-20, 20, s3).toFixed(1)}px, 0) rotate(${lerp(4, 8, s3).toFixed(1)}deg)`;
+          shot3Text.style.opacity = "1";
+          shot3Text.style.transform = `translate3d(0, ${lerp(20 * depthScale, 0, s3 * 2.2).toFixed(1)}px, 0)`;
+        }
+        if (shot4Media) {
+          const s4 = getPassProgress(shot4Media);
+          shot4Media.style.transform = `rotate(${lerp(-3 * depthScale, 0, s4 * 2).toFixed(2)}deg) scale(${lerp(1.06, 1, s4 * 1.8).toFixed(4)})`;
+          shot4Text.style.transform = `translate3d(0, ${lerp(24 * depthScale, -12 * depthScale, s4).toFixed(1)}px, 0)`;
+        }
+        if (shot5Media) {
+          const s5 = getPassProgress(shot5Media);
+          shot5Media.style.transform = `scale(${lerp(0.95, 1.03, s5 * 1.6).toFixed(4)})`;
+          shot5Text.style.opacity = "1";
+          shot5Text.style.transform = `translate3d(0, ${lerp(20 * depthScale, 0, s5 * 2).toFixed(1)}px, 0)`;
+        }
+
+        // CHAPTER 04: Floating Love Notes Depth Focus
+        const p4 = getPassProgress(ch4);
+        const focusIdx = Math.min(noteCards.length - 1, Math.floor(p4 * noteCards.length));
+        noteCards.forEach((card, idx) => {
+          const baseRot = parseFloat(card.dataset.baseRotate || "0");
+          const isFocused = idx === focusIdx;
+          const cardLift = isFocused ? -8 * depthScale : 6 * depthScale;
+          const cardScale = isFocused ? 1.03 : 0.98;
+          card.style.opacity = "1";
+          card.style.transform = `translate3d(0, ${cardLift.toFixed(1)}px, 0) rotate(${(isFocused ? 0 : baseRot).toFixed(1)}deg) scale(${cardScale})`;
+        });
+
+        // CHAPTER 05: Gallery (Desktop Horizontal Scrub / Mobile Vertical Scrub)
+        if (desktop) {
+          const p5 = getStickyProgress(ch5);
+          const maxShift = Math.max(0, galleryGrid.scrollWidth - galleryViewport.clientWidth);
+          galleryGrid.style.transform = `translate3d(${(-maxShift * p5).toFixed(1)}px, 0, 0)`;
+          const activeCardIdx = Math.min(galleryCards.length - 1, Math.floor(p5 * galleryCards.length));
+          galleryCards.forEach((card, idx) => {
+            const focused = idx === activeCardIdx;
+            card.style.transform = `scale(${focused ? 1.03 : 0.96})`;
+            card.style.opacity = "1";
+          });
+        } else {
+          galleryGrid.style.transform = "";
+          galleryCards.forEach((card) => {
+            const cp = getPassProgress(card);
+            card.style.transform = `scale(${lerp(0.95, 1, cp * 2.2).toFixed(4)})`;
+            card.style.opacity = "1";
+          });
+        }
+
+        // CHAPTER 06: Quiet Surprise Approach
+        const p6 = getPassProgress(ch6);
+        starBtn.style.transform = `scale(${lerp(0.85, 1.12, p6 * 1.8).toFixed(3)})`;
+        secretWhisper.style.opacity = "1";
+        secretWhisper.style.transform = `translate3d(0, ${lerp(18, 0, (p6 - 0.2) * 2).toFixed(1)}px, 0)`;
+
+        // CHAPTER 07: Midnight Transformation (Warm Daylight -> Deep Midnight)
+        const p7 = getPassProgress(ch7);
+        midnightVeil.style.opacity = String(lerp(0.85, 0, p7 * 2.6).toFixed(3));
+        midnightStars.style.opacity = String(lerp(0.25, 1, p7 * 2).toFixed(3));
+        midnightLines.forEach((line, idx) => {
+          const threshold = 0.2 + idx * 0.08;
+          const lt = clamp01((p7 - threshold) / 0.22);
+          line.style.opacity = "1";
+          line.style.transform = `translate3d(0, ${lerp(20 * depthScale, 0, lt).toFixed(1)}px, 0)`;
+        });
+
+        // CHAPTER 08: Final Cinematic Letter & Closing Shot
+        const p8 = getPassProgress(ch8);
+        finalBg.style.transform = `scale(${lerp(1.12, 1.0, p8 * 1.6).toFixed(4)})`;
+        if (finalPetalL) finalPetalL.style.transform = `translate3d(${lerp(-30, 40, p8).toFixed(1)}px, ${lerp(20, -30, p8).toFixed(1)}px, 0)`;
+        if (finalPetalR) finalPetalR.style.transform = `translate3d(${lerp(30, -40, p8).toFixed(1)}px, ${lerp(-20, 30, p8).toFixed(1)}px, 0)`;
+        finalCard.style.opacity = "1";
+        finalCard.style.transform = `translate3d(0, ${lerp(32 * depthScale, 0, p8 * 2).toFixed(1)}px, 0)`;
+
+        ticking = false;
+      }
+
+      renderGallery("all");
+      updateCinematicScroll();
+
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          requestAnimationFrame(updateCinematicScroll);
+          ticking = true;
+        }
+      }, { passive: true });
+      window.addEventListener("resize", updateCinematicScroll, { passive: true });
+    });
+  </script>
+
+
+</body></html>
