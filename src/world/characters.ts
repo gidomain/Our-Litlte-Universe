@@ -333,7 +333,7 @@ export function buildCharacters(
     }
 
     // Refined transform-based 2.5D motion (no fake bone animation claims)
-    const isNarrow = window.innerWidth < 768;
+    const isNarrow = window.innerWidth / Math.max(1, window.innerHeight) < 0.85;
     const breathA = Math.sin(elapsed * 1.9);
     const breathB = Math.sin(elapsed * 1.9 + 0.85);
     let spacing = isNarrow ? 1.08 : 1.52;

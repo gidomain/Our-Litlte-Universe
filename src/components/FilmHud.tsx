@@ -46,9 +46,9 @@ export function FilmHud({
       </div>
 
       {/* Kinetic Typography + Controls */}
-      <div className="relative px-4 sm:px-6 pb-5 sm:pb-7 flex flex-col items-center text-center">
+      <div className="relative px-4 sm:px-6 pb-5 sm:pb-7 [@media(max-height:500px)]:pb-2.5 flex flex-col items-center text-center">
         <div
-          className={`pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t ${
+          className={`pointer-events-none absolute inset-x-0 bottom-0 h-72 [@media(max-height:500px)]:h-40 bg-gradient-to-t ${
             isLight
               ? 'from-[#221729]/82 via-[#221729]/42 to-transparent'
               : 'from-[#161324]/86 via-[#161324]/44 to-transparent'
@@ -62,19 +62,19 @@ export function FilmHud({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.52, ease: EASE_CINEMA }}
-            className="relative z-10 max-w-2xl mx-auto mb-5"
+            className="relative z-10 max-w-2xl mx-auto mb-5 [@media(max-height:500px)]:mb-2 [@media(max-height:500px)]:max-w-xl"
           >
-            <p className="text-[10px] sm:text-[11px] font-medium tracking-[0.28em] uppercase text-[#9AF3E9] drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] mb-1">
+            <p className="text-[10px] sm:text-[11px] font-medium tracking-[0.28em] uppercase text-[#9AF3E9] drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] mb-1 [@media(max-height:500px)]:mb-0.5 [@media(max-height:500px)]:text-[9px]">
               {chapter.label}
             </p>
-            <h2 className="font-display font-medium text-3xl sm:text-5xl text-[#FFFBF7] drop-shadow-[0_4px_20px_rgba(0,0,0,0.75)] leading-[1.12]">
+            <h2 className="font-display font-medium text-3xl sm:text-5xl [@media(max-height:500px)]:text-2xl text-[#FFFBF7] drop-shadow-[0_4px_20px_rgba(0,0,0,0.75)] leading-[1.12]">
               {chapter.title}
             </h2>
             {/* Delicate hand-drawn SVG underline flourish */}
             <svg
               viewBox="0 0 180 12"
               aria-hidden="true"
-              className="mx-auto my-1.5 w-32 sm:w-40 h-3 text-[#F3CBA3]"
+              className="mx-auto my-1.5 [@media(max-height:500px)]:my-0.5 w-32 sm:w-40 [@media(max-height:500px)]:w-24 h-3 text-[#F3CBA3]"
             >
               <motion.path
                 d="M10 7 Q 90 1 170 7"
@@ -87,11 +87,11 @@ export function FilmHud({
                 transition={{ duration: 0.95, delay: 0.12, ease: EASE_CINEMA }}
               />
             </svg>
-            <p className="text-sm sm:text-[15.5px] leading-[1.7] text-white/95 drop-shadow-[0_2px_12px_rgba(0,0,0,0.88)] font-body">
+            <p className="text-sm sm:text-[15.5px] [@media(max-height:500px)]:text-[11.5px] leading-[1.7] [@media(max-height:500px)]:leading-[1.35] text-white/95 drop-shadow-[0_2px_12px_rgba(0,0,0,0.88)] font-body">
               {chapter.story}
             </p>
             {isFinale && (
-              <p className="mt-1.5 font-script text-2xl sm:text-3xl text-[#FFD6E6] drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
+              <p className="mt-1.5 [@media(max-height:500px)]:mt-0.5 font-script text-2xl sm:text-3xl [@media(max-height:500px)]:text-xl text-[#FFD6E6] drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
                 Dari Juan, sayang kamu. ♡
               </p>
             )}
@@ -119,7 +119,7 @@ export function FilmHud({
             {autoPlay ? 'Jeda' : 'Auto'}
           </button>
 
-          <div className="hidden sm:flex items-center gap-1.5 px-2" role="tablist" aria-label="Pilih bab">
+          <div className="flex items-center gap-1 sm:gap-1.5 px-1 sm:px-2" role="tablist" aria-label="Pilih bab">
             {chapters.map((ch, idx) => (
               <button
                 key={ch.id}
@@ -128,10 +128,10 @@ export function FilmHud({
                 aria-selected={idx === activeIndex}
                 aria-label={`Bab ${idx + 1}: ${ch.title}`}
                 onClick={() => onJumpTo(idx)}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
+                className={`h-1.5 sm:h-2 rounded-full transition-all cursor-pointer ${
                   idx === activeIndex
-                    ? 'w-5 bg-[#7CECE0]'
-                    : 'w-2 bg-white/38 hover:bg-white/70'
+                    ? 'w-4 sm:w-5 bg-[#7CECE0]'
+                    : 'w-1.5 sm:w-2 bg-white/38 hover:bg-white/70'
                 }`}
               />
             ))}

@@ -8,9 +8,11 @@ export class CameraPath {
   private readonly currentLook = new THREE.Vector3();
   private readonly targetPos = new THREE.Vector3();
   private readonly targetLook = new THREE.Vector3();
+  private readonly chapterCount: number;
   private initialized = false;
 
   constructor(chapters: StoryChapter[]) {
+    this.chapterCount = chapters.length;
     const posPoints = chapters.map(
       (ch) =>
         new THREE.Vector3(
@@ -46,16 +48,42 @@ export class CameraPath {
     this.posCurve.getPointAt(t, this.targetPos);
     this.lookCurve.getPointAt(t, this.targetLook);
 
+    // Gentle alternating camera gaze: characters -> left photo album -> right photo album -> characters
+    if (!reducedMotion && !snap && this.chapterCount > 1) {
+      const seg = t * (this.chapterCount - 1);
+      const localT = seg - Math.floor(seg);
+      // Smooth bell sway inside each chapter segment (zero at chapter boundaries so hero framing stays crisp)
+      const envelope = Math.sin(localT * Math.PI);
+      const swayDir = Math.sin(localT * Math.PI * 2);
+      const swayAmp = isMobile ? 0.55 : 2.35;
+      const panOffset = swayDir * envelope * swayAmp;
+      const liftOffset = Math.abs(swayDir) * envelope * (isMobile ? 0.35 : 0.42);
+      const dollyOffset = -Math.abs(swayDir) * envelope * (isMobile ? 0.25 : 0.65);
+
+      this.targetPos.x += panOffset * 0.65;
+      this.targetPos.y += liftOffset * 0.5;
+      this.targetPos.z += dollyOffset;
+      this.targetLook.x += panOffset * 0.92;
+      this.targetLook.y += liftOffset * 0.6;
+    }
+
     // Subtle cinematic breathing & pointer parallax (desktop only)
     const parallaxScale = isMobile || reducedMotion ? 0 : 1;
-    const breathScale = reducedMotion ? 0 : 0.14;
-    this.targetPos.x += pointer.x * 1.15 * parallaxScale + Math.sin(elapsed * 0.42) * breathScale;
-    this.targetPos.y += -pointer.y * 0.55 * parallaxScale + Math.cos(elapsed * 0.34) * (breathScale * 0.65);
+    const breathScale = reducedMotion ? 0 : 0.12;
+    this.targetPos.x += pointer.x * 1.1 * parallaxScale + Math.sin(elapsed * 0.42) * breathScale;
+    this.targetPos.y += -pointer.y * 0.5 * parallaxScale + Math.cos(elapsed * 0.34) * (breathScale * 0.6);
 
-    // Slightly pull back on narrow mobile viewports so characters never clip
-    if (isMobile) {
-      this.targetPos.z += 2.6;
-      this.targetPos.y += 0.35;
+    // Aspect-aware framing across mobile portrait, mobile landscape, tablet, and desktop
+    const aspect = camera.aspect;
+    if (aspect < 0.85) {
+      this.targetPos.z += 5.8;
+      this.targetPos.y += 0.65;
+    } else if (window.innerHeight < 520) {
+      // Short mobile landscape screens need a gentle pullback so feet & titles never clip
+      this.targetPos.z += 2.8;
+      this.targetPos.y += 0.2;
+    } else if (isMobile) {
+      this.targetPos.z += 1.6;
     }
 
     if (!this.initialized || reducedMotion || snap) {
@@ -63,7 +91,7 @@ export class CameraPath {
       this.currentLook.copy(this.targetLook);
       this.initialized = true;
     } else {
-      const alpha = 1 - Math.exp(-Math.min(0.05, dt) * 6.0);
+      const alpha = 1 - Math.exp(-Math.min(0.05, dt) * 4.8);
       this.currentPos.lerp(this.targetPos, alpha);
       this.currentLook.lerp(this.targetLook, alpha);
     }

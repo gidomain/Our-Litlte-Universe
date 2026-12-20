@@ -3,12 +3,16 @@ import { useMotionValue, useSpring } from 'motion/react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { FilmHud } from './components/FilmHud';
 import { Opening, type OpeningStage } from './components/Opening';
+import { PaperPlaneTransition } from './components/PaperPlaneTransition';
 import { WorldCanvas } from './components/WorldCanvas';
-import { AUDIO_TRACKS } from './content/assets';
+import { AUDIO_TRACKS, PHOTO_ASSETS } from './content/assets';
 import { STORY_CHAPTERS } from './content/story';
 import { useReducedMotion } from './hooks/useReducedMotion';
 
-type AppStage = OpeningStage | 'film';
+type AppStage = OpeningStage | 'transition' | 'film';
+
+const INTRO_VOL = 0.36;
+const STORY_VOL = 0.44;
 
 export default function App() {
   const [stage, setStage] = useState<AppStage>('sealed');
@@ -17,51 +21,90 @@ export default function App() {
   const [musicOn, setMusicOn] = useState(true);
   const reducedMotion = useReducedMotion();
   const scrollerRef = useRef<HTMLDivElement | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const currentTrackRef = useRef<string>('');
-
-  // Plays intro track on envelope/letter and switches cleanly to story track in chapters
-  const playTrack = useCallback(
-    (track: 'intro' | 'story') => {
-      const audio = audioRef.current;
-      if (!audio) return;
-      const src = AUDIO_TRACKS[track];
-      if (currentTrackRef.current !== src) {
-        currentTrackRef.current = src;
-        audio.src = src;
-        audio.loop = true;
-      }
-      audio.volume = track === 'intro' ? 0.35 : 0.45;
-      if (musicOn) {
-        audio.play().catch(() => {});
-      } else {
-        audio.pause();
-      }
-    },
-    [musicOn]
-  );
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (!musicOn) {
-      audio.pause();
-      return;
-    }
-    if (currentTrackRef.current) {
-      audio.play().catch(() => {});
-    }
-  }, [musicOn]);
+  const introAudioRef = useRef<HTMLAudioElement | null>(null);
+  const storyAudioRef = useRef<HTMLAudioElement | null>(null);
+  const fadeRafRef = useRef<number | null>(null);
+  const startedRef = useRef(false);
 
   const rawProgress = useMotionValue(0);
   const smoothProgress = useSpring(rawProgress, {
-    stiffness: reducedMotion ? 1000 : 75,
+    stiffness: reducedMotion ? 1000 : 52,
     damping: reducedMotion ? 100 : 24,
     restDelta: 0.0005,
   });
 
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
+
+  const cancelFade = () => {
+    if (fadeRafRef.current !== null) {
+      cancelAnimationFrame(fadeRafRef.current);
+      fadeRafRef.current = null;
+    }
+  };
+
+  /** Smoothly crossfades volume between intro piano and main romantic track. */
+  const crossfadeAudio = useCallback(
+    (to: 'intro' | 'story', durationMs = 2400) => {
+      const intro = introAudioRef.current;
+      const story = storyAudioRef.current;
+      if (!intro || !story) return;
+
+      cancelFade();
+      startedRef.current = true;
+      if (!musicOn) {
+        intro.pause();
+        story.pause();
+        return;
+      }
+
+      const incoming = to === 'intro' ? intro : story;
+      const outgoing = to === 'intro' ? story : intro;
+      const targetInVol = to === 'intro' ? INTRO_VOL : STORY_VOL;
+      const startOutVol = outgoing.paused ? 0 : outgoing.volume;
+      const startInVol = incoming.paused ? 0 : incoming.volume;
+
+      if (incoming.paused) {
+        incoming.volume = 0;
+        incoming.play().catch(() => {});
+      }
+
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const k = Math.min(1, (now - t0) / durationMs);
+        // Smooth equal-power-ish ease
+        const ease = 0.5 - 0.5 * Math.cos(Math.PI * k);
+        incoming.volume = startInVol + (targetInVol - startInVol) * ease;
+        outgoing.volume = Math.max(0, startOutVol * (1 - ease));
+
+        if (k < 1) {
+          fadeRafRef.current = requestAnimationFrame(step);
+        } else {
+          fadeRafRef.current = null;
+          if (!outgoing.paused) outgoing.pause();
+        }
+      };
+      fadeRafRef.current = requestAnimationFrame(step);
+    },
+    [musicOn]
+  );
+
+  useEffect(() => {
+    return () => cancelFade();
+  }, []);
+
+  useEffect(() => {
+    const intro = introAudioRef.current;
+    const story = storyAudioRef.current;
+    if (!intro || !story) return;
+    if (!musicOn) {
+      cancelFade();
+      intro.pause();
+      story.pause();
+    } else if (startedRef.current) {
+      crossfadeAudio(stage === 'film' || stage === 'transition' ? 'story' : 'intro', 900);
+    }
+  }, [musicOn, stage, crossfadeAudio]);
 
   const handlePointerMove = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
@@ -72,7 +115,7 @@ export default function App() {
     [pointerX, pointerY]
   );
 
-  // Warm browser cache with all lightweight WebP scene assets while user reads envelope/letter
+  // Warm browser cache with all lightweight WebP scene assets & 22 real memories
   useEffect(() => {
     const urls = new Set<string>();
     STORY_CHAPTERS.forEach((ch) => {
@@ -82,6 +125,7 @@ export default function App() {
       if (ch.soloRight) urls.add(ch.soloRight);
       ch.props.forEach((p) => urls.add(p.src));
     });
+    PHOTO_ASSETS.forEach((p) => urls.add(p.src));
     urls.forEach((src) => {
       const img = new Image();
       img.decoding = 'async';
@@ -121,7 +165,6 @@ export default function App() {
     [rawProgress, reducedMotion]
   );
 
-  // Keyboard navigation while in film stage
   useEffect(() => {
     if (stage !== 'film') return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -146,7 +189,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [stage, activeIndex, jumpToChapter]);
 
-  // Smooth auto-play through the 3D world
+  // Relaxed auto-play pace so reading & music flow emotionally
   useEffect(() => {
     if (stage !== 'film' || !autoPlay) return;
     const el = scrollerRef.current;
@@ -160,7 +203,7 @@ export default function App() {
       lastTs = ts;
       const maxScroll = el.scrollHeight - el.clientHeight;
       if (el.scrollTop < maxScroll - 2) {
-        el.scrollTop += dt * 110;
+        el.scrollTop += dt * 62;
         rafId = requestAnimationFrame(step);
       } else {
         setAutoPlay(false);
@@ -174,46 +217,52 @@ export default function App() {
     rawProgress.set(0);
     setActiveIndex(0);
     setAutoPlay(false);
+    // Start smooth audio crossfade synced to the 4.6s letter-fold & paper-plane flight
+    crossfadeAudio('story', reducedMotion ? 300 : 4200);
+    if (reducedMotion) {
+      setStage('film');
+    } else {
+      setStage('transition');
+    }
+  }, [rawProgress, crossfadeAudio, reducedMotion]);
+
+  const handleTransitionComplete = useCallback(() => {
     setStage('film');
-    playTrack('story');
     window.requestAnimationFrame(() => {
       if (scrollerRef.current) scrollerRef.current.scrollTop = 0;
     });
-  }, [rawProgress, playTrack]);
+  }, []);
 
   const handleReplay = useCallback(() => {
     setAutoPlay(false);
     setStage('sealed');
-    playTrack('intro');
-  }, [playTrack]);
+    crossfadeAudio('intro', 1600);
+  }, [crossfadeAudio]);
 
   return (
     <div
       onPointerMove={handlePointerMove}
       className="fixed inset-0 w-screen h-[100dvh] overflow-hidden select-none bg-[#0D1020]"
     >
-      <audio ref={audioRef} preload="none" />
+      <audio ref={introAudioRef} src={AUDIO_TRACKS.intro} loop preload="auto" />
+      <audio ref={storyAudioRef} src={AUDIO_TRACKS.story} loop preload="auto" />
 
       <button
         type="button"
-        onClick={() => {
-          const next = !musicOn;
-          setMusicOn(next);
-          if (next) playTrack(stage === 'film' ? 'story' : 'intro');
-        }}
+        onClick={() => setMusicOn((prev) => !prev)}
         aria-label={musicOn ? 'Matikan musik' : 'Nyalakan musik'}
-        className="fixed top-7 left-5 z-[60] inline-flex items-center gap-1.5 rounded-full bg-black/38 backdrop-blur-md border border-white/20 px-3 py-1.5 text-[10px] tracking-[0.1em] uppercase text-white/90 hover:bg-black/55 cursor-pointer transition-colors"
+        className="fixed top-7 left-5 z-[80] inline-flex items-center gap-1.5 rounded-full bg-black/38 backdrop-blur-md border border-white/20 px-3 py-1.5 text-[10px] tracking-[0.1em] uppercase text-white/90 hover:bg-black/55 cursor-pointer transition-colors"
       >
         {musicOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
         <span className="hidden sm:inline">{musicOn ? 'Musik' : 'Mati'}</span>
       </button>
 
-      {stage !== 'film' && (
+      {(stage === 'sealed' || stage === 'opening' || stage === 'letter') && (
         <Opening
           stage={stage}
           onOpenEnvelope={() => {
             if (stage === 'sealed') {
-              playTrack('intro');
+              crossfadeAudio('intro', 1100);
               setStage('opening');
             }
           }}
@@ -222,7 +271,8 @@ export default function App() {
         />
       )}
 
-      {stage === 'film' && (
+      {/* Pre-mount 3D world underneath during the paper-plane flight so landing is instant */}
+      {(stage === 'transition' || stage === 'film') && (
         <div
           ref={scrollerRef}
           onScroll={handleScroll}
@@ -234,7 +284,7 @@ export default function App() {
           }}
           className="fixed inset-0 z-40 overflow-y-auto overflow-x-hidden bg-[#0D1020] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
         >
-          <div style={{ height: `${STORY_CHAPTERS.length * 100}vh` }} className="relative w-full">
+          <div style={{ height: `${STORY_CHAPTERS.length * 240}vh` }} className="relative w-full">
             <div className="sticky top-0 w-full h-[100dvh] overflow-hidden">
               <WorldCanvas
                 progress={smoothProgress}
@@ -255,6 +305,10 @@ export default function App() {
             </div>
           </div>
         </div>
+      )}
+
+      {stage === 'transition' && (
+        <PaperPlaneTransition onComplete={handleTransitionComplete} />
       )}
     </div>
   );

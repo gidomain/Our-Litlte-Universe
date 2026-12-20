@@ -54,17 +54,42 @@ export const PROP_URLS = {
 } as const;
 
 export const AUDIO_TRACKS = {
-  /** Lagu intro di halaman amplop & surat (ganti ke '/audio/intro.mp3' saat file baru diunggah) */
-  intro: '/audio/our-story.mp3',
-  /** Lagu romantis utama di dalam 9 bab (ganti ke '/audio/romantic-story.mp3' saat file baru diunggah) */
-  story: '/audio/our-story.mp3',
+  /** Lagu intro di halaman amplop & surat (Merry Go Round of Life piano) */
+  intro: '/audio/intro.mp3',
+  /** Lagu romantis utama di dalam 9 bab (Barasuara - Terbuang Dalam Waktu Lo-Fi Remix) */
+  story: '/audio/romantic-story.mp3',
 } as const;
 
-export const PHOTO_ASSETS: AssetRef[] = [
-  { id: 'mem-1', label: 'Velrosa Days', subtitle: 'Awal Mabar', src: '/images/placeholders/image_1.webp' },
-  { id: 'mem-2', label: 'Suara Kamu', subtitle: 'Call Panjang', src: '/images/placeholders/image_2.webp' },
-  { id: 'mem-3', label: 'Cerita Malam', subtitle: 'Yapping Harian', src: '/images/placeholders/image_3.webp' },
-  { id: 'mem-4', label: 'Kita Berdua', subtitle: 'Setahun Lebih', src: '/images/placeholders/image_4.webp' },
-  { id: 'mem-5', label: 'Harapan 21', subtitle: '22.12.2026', src: '/images/placeholders/image_5.webp' },
-  { id: 'mem-6', label: 'Nanti Ketemu', subtitle: 'Di Dunia Nyata', src: '/images/placeholders/image_6.webp' },
+const MEMORY_CAPTIONS: string[] = [
+  'lucu banget di sini ♡',
+  'yang bikin aku kangen terus',
+  'senyum kamu juara sih',
+  'momen paling manis ✨',
+  'si paling gemesin',
+  'pengin ketemu langsung deh',
+  'cantik banget hari ini',
+  'auto senyum tiap lihat ini',
+  'kangen yapping bareng kamu',
+  'si bawel kesayangan ♡',
+  'manjanya nggak pernah hilang',
+  'tiap hari makin sayang',
+  'bikin lupa capek banget',
+  'teman mabar jadi rumah',
+  'lucu pol, nggak ada obat',
+  'selalu jadi favorit aku',
+  'tawamu itu candu ya',
+  'kapan nih foto bareng? ♡',
+  'nambah satu kenangan lagi',
+  'bahagia terus ya, Cina',
+  '21 tahun makin bersinar',
+  'selamanya jadi kesayangan ♡',
 ];
+
+export const PHOTO_ASSETS: AssetRef[] = Array.from({ length: 22 }, (_, i) => {
+  const num = String(i + 1).padStart(2, '0');
+  return {
+    id: `mem-${num}`,
+    label: MEMORY_CAPTIONS[i] ?? `Kenangan ${num}`,
+    src: `/images/memories/mem-${num}.webp`,
+  };
+});

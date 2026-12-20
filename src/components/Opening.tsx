@@ -1,11 +1,20 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Mail, Play, RotateCcw, Sparkles, X } from 'lucide-react';
 import { OPENING_ASSETS, PROP_URLS } from '../content/assets';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export type OpeningStage = 'sealed' | 'opening' | 'letter';
 
 const EASE_CINEMA = [0.22, 1, 0.36, 1] as const;
+
+const LETTER_PARAGRAPHS = [
+  'Selamat ulang tahun yang ke-21 ya, Cina. Nggak kerasa banget ternyata kita sudah berjalan lebih dari setahun. Dan hari ini, ulang tahunmu yang kedua bisa kita rayain bareng lagi.',
+  'Lucu ya kalau diingat. Awalnya cuma ketemu di Velrosa, mabar Roblox tanpa kepikiran bakal sejauh ini. Dari sekadar teman main, pelan-pelan ceritamu justru jadi hal yang paling aku tunggu tiap hari.',
+  'Jujur, LDR itu nggak selalu gampang. Kadang kangen datang tiba-tiba, padahal selama ini kita cuma bisa saling nemuin lewat call suara sama chat. Aku pengin banget suatu hari bisa ketemu langsung, ngobrol lewat video call, atau sesimpel dikirimin pap dari kamu. Sebelum hari itu datang, aku buatin dunia kecil ini buat kamu singgahi kapan pun kamu rindu.',
+] as const;
+
+const LETTER_FULL_LENGTH = LETTER_PARAGRAPHS.reduce((sum, p) => sum + p.length, 0);
 
 interface OpeningProps {
   stage: OpeningStage;
@@ -20,6 +29,31 @@ export function Opening({
   onStartFilm,
   onCloseLetter,
 }: OpeningProps) {
+  const reducedMotion = useReducedMotion();
+  const [typedCount, setTypedCount] = useState(0);
+
+  useEffect(() => {
+    if (stage !== 'letter') {
+      setTypedCount(0);
+      return;
+    }
+    if (reducedMotion) {
+      setTypedCount(LETTER_FULL_LENGTH);
+      return;
+    }
+    // Gentle typewriter cadence so the reader absorbs each sentence warmly
+    const timer = window.setInterval(() => {
+      setTypedCount((prev) => {
+        if (prev >= LETTER_FULL_LENGTH) {
+          window.clearInterval(timer);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, 34);
+    return () => window.clearInterval(timer);
+  }, [stage, reducedMotion]);
+
   useEffect(() => {
     if (stage !== 'letter') return;
     const onKey = (e: KeyboardEvent) => {
@@ -28,6 +62,14 @@ export function Opening({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [stage, onCloseLetter]);
+
+  const typingDone = typedCount >= LETTER_FULL_LENGTH;
+  let remaining = typedCount;
+  const visibleParagraphs = LETTER_PARAGRAPHS.map((text) => {
+    const slice = text.slice(0, Math.max(0, remaining));
+    remaining -= text.length;
+    return slice;
+  });
 
   return (
     <>
@@ -63,7 +105,7 @@ export function Opening({
         src={PROP_URLS.balloonBouquet}
         alt=""
         aria-hidden="true"
-        className="hidden sm:block absolute bottom-6 left-[2%] w-32 md:w-44 drop-shadow-[0_18px_30px_rgba(120,85,115,0.22)] pointer-events-none"
+        className="absolute bottom-3 left-1 sm:bottom-6 sm:left-[2%] w-20 sm:w-32 md:w-44 drop-shadow-[0_18px_30px_rgba(120,85,115,0.22)] pointer-events-none"
         animate={{
           y: [0, -10, 0],
           rotate: [-2, 2, -2],
@@ -75,7 +117,7 @@ export function Opening({
         src={PROP_URLS.balloonStar}
         alt=""
         aria-hidden="true"
-        className="hidden sm:block absolute top-14 left-[5%] w-20 md:w-28 drop-shadow-[0_14px_26px_rgba(232,140,175,0.26)] pointer-events-none"
+        className="absolute top-14 left-2 sm:left-[5%] w-14 sm:w-20 md:w-28 drop-shadow-[0_14px_26px_rgba(232,140,175,0.26)] pointer-events-none"
         animate={{
           y: [0, -12, 0],
           rotate: [-5, 4, -5],
@@ -87,7 +129,7 @@ export function Opening({
         src={PROP_URLS.balloonHeart}
         alt=""
         aria-hidden="true"
-        className="hidden sm:block absolute top-14 right-[5%] w-20 md:w-28 drop-shadow-[0_14px_26px_rgba(94,210,200,0.26)] pointer-events-none"
+        className="absolute top-14 right-2 sm:right-[5%] w-14 sm:w-20 md:w-28 drop-shadow-[0_14px_26px_rgba(94,210,200,0.26)] pointer-events-none"
         animate={{
           y: [0, 10, 0],
           rotate: [5, -4, 5],
@@ -99,7 +141,7 @@ export function Opening({
         src={PROP_URLS.giftCluster}
         alt=""
         aria-hidden="true"
-        className="hidden md:block absolute bottom-5 right-[2%] w-36 lg:w-44 drop-shadow-[0_16px_28px_rgba(120,85,115,0.22)] pointer-events-none"
+        className="absolute bottom-3 right-1 sm:bottom-5 sm:right-[2%] w-22 sm:w-32 lg:w-44 drop-shadow-[0_16px_28px_rgba(120,85,115,0.22)] pointer-events-none"
         animate={{ y: [0, -5, 0], opacity: stage === 'sealed' ? 0.94 : 0.14 }}
         transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
       />
@@ -141,11 +183,11 @@ export function Opening({
           </p>
         </motion.div>
 
-        <div className="relative w-full grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center justify-items-center gap-4 md:gap-6">
+        <div className="relative w-full grid grid-cols-[1fr_auto_1fr] items-center justify-items-center gap-1 sm:gap-4 md:gap-6">
           <motion.img
             src={OPENING_ASSETS.maleChibi}
             alt="Avatar Chibi Juan"
-            className="hidden md:block w-48 lg:w-56 object-contain drop-shadow-[0_20px_30px_rgba(85,58,95,0.2)]"
+            className="w-20 sm:w-32 md:w-48 lg:w-56 object-contain drop-shadow-[0_20px_30px_rgba(85,58,95,0.2)]"
             animate={{
               y: [0, -8, 0],
               x: stage === 'sealed' ? 0 : -60,
@@ -181,7 +223,7 @@ export function Opening({
               type="button"
               onClick={onOpenEnvelope}
               aria-label="Buka amplop surat dari Juan"
-              className="relative z-10 w-[264px] sm:w-[328px] md:w-[372px] aspect-[4/3] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38B8C8] rounded-3xl cursor-pointer group"
+              className="relative z-10 w-[190px] sm:w-[300px] md:w-[372px] aspect-[4/3] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38B8C8] rounded-3xl cursor-pointer group"
             >
               <motion.img
                 src={OPENING_ASSETS.envelope}
@@ -205,7 +247,7 @@ export function Opening({
                 className="absolute inset-0 w-full h-full object-contain drop-shadow-[0_28px_46px_rgba(125,88,118,0.3)]"
               />
             </button>
-            <span className="mt-1.5 font-script text-lg sm:text-xl text-[#7B5A74]">
+            <span className="mt-1.5 font-script text-base sm:text-xl text-[#7B5A74]">
               ketuk amplop untuk membuka · 22.12.2026
             </span>
           </motion.div>
@@ -213,7 +255,7 @@ export function Opening({
           <motion.img
             src={OPENING_ASSETS.femaleChibi}
             alt="Avatar Chibi Cina"
-            className="hidden md:block w-48 lg:w-56 object-contain drop-shadow-[0_20px_30px_rgba(85,58,95,0.2)]"
+            className="w-20 sm:w-32 md:w-48 lg:w-56 object-contain drop-shadow-[0_20px_30px_rgba(85,58,95,0.2)]"
             animate={{
               y: [0, -8, 0],
               x: stage === 'sealed' ? 0 : 60,
@@ -307,26 +349,40 @@ export function Opening({
                 />
               </svg>
 
-              <div className="relative space-y-2.5 text-[13.5px] sm:text-[14.5px] leading-[1.62] text-[#55424F] font-body">
-                <p>
-                  Selamat ulang tahun yang ke-21, Cina. Tak terasa waktu sudah membawa kita
-                  berjalan lebih dari setahun, hingga akhirnya hari ulang tahunmu yang kedua
-                  kembali kita rayakan bersama.
-                </p>
-                <p>
-                  Awalnya semua begitu sederhana: bertemu di Velrosa, mabar Roblox tanpa pernah
-                  menduga sejauh ini. Dari sekadar menemani bermain, kini ceritamu selalu menjadi
-                  bagian yang paling aku tunggu setiap hari.
-                </p>
-                <p>
-                  Di balik jarak yang hanya dipertemukan suara dan pesan, ada rindu yang pelan-pelan
-                  tumbuh—ingin suatu hari benar-benar bertemu, melihatmu lewat video call, atau
-                  menerima kiriman pap darimu. Sebelum hari itu tiba, dunia kecil ini aku buatkan
-                  agar bisa kamu kunjungi kapan pun kamu mau.
-                </p>
+              <div className="relative space-y-2.5 text-[13.5px] sm:text-[14.5px] leading-[1.64] text-[#55424F] font-body min-h-[180px] sm:min-h-[196px]">
+                {visibleParagraphs.map((text, idx) =>
+                  text.length > 0 ? (
+                    <p key={idx}>
+                      {text}
+                      {!typingDone &&
+                        idx ===
+                          visibleParagraphs.reduce((last, s, i) => (s.length > 0 ? i : last), 0) && (
+                          <span
+                            aria-hidden="true"
+                            className="inline-block w-[1.5px] h-[1em] ml-0.5 align-middle bg-[#B9627B] animate-pulse"
+                          />
+                        )}
+                    </p>
+                  ) : null
+                )}
               </div>
 
-              <div className="relative mt-4">
+              {!typingDone && (
+                <button
+                  type="button"
+                  onClick={() => setTypedCount(LETTER_FULL_LENGTH)}
+                  className="relative mt-1 text-[11px] font-medium tracking-[0.08em] text-[#9B7584] hover:text-[#6D4759] underline underline-offset-4 cursor-pointer"
+                >
+                  Tampilkan semua
+                </button>
+              )}
+
+              <motion.div
+                initial={false}
+                animate={{ opacity: typingDone ? 1 : 0, y: typingDone ? 0 : 8 }}
+                transition={{ duration: 0.55, ease: EASE_CINEMA }}
+                className="relative mt-3.5"
+              >
                 <p className="font-script text-2xl sm:text-3xl text-[#B9627B] leading-tight">
                   Dari Juan, sayang kamu.
                 </p>
@@ -342,11 +398,11 @@ export function Opening({
                     strokeWidth="1.4"
                     strokeLinecap="round"
                     initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 1.25, delay: 0.55, ease: EASE_CINEMA }}
+                    animate={{ pathLength: typingDone ? 1 : 0 }}
+                    transition={{ duration: 1.1, ease: EASE_CINEMA }}
                   />
                 </svg>
-              </div>
+              </motion.div>
 
               <div className="relative mt-5 flex flex-wrap items-center justify-center gap-3">
                 <button

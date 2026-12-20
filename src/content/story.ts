@@ -40,7 +40,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     label: 'BAB 01 · AWAL DI ROBLOX',
     title: 'Semua Bermula di Velrosa',
     story:
-      'Siapa sangka pertemuan kita berawal dari Roblox. Mabar bersama di komunitas Velrosa, lalu pelan-pelan menjadi begitu dekat.',
+      'Lucu ya kalau diingat lagi. Awalnya kita cuma ketemu di Velrosa, main Roblox bareng sambil ketawa-ketawa nggak jelas. Nggak ada yang nyangka, dari obrolan ringan malam itu, namamu justru pelan-pelan jadi orang yang paling aku cari setiap hari.',
     tone: 'dark',
     backdrop: BACKDROP_ASSETS.aerial,
     station: [0, 0, 0],
@@ -65,7 +65,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     label: 'BAB 02 · SETAHUN LEBIH',
     title: 'Bawel, Yapping, dan Manja',
     story:
-      'Tak terasa sudah lebih dari setahun kita bersama. Yang paling menggemaskan darimu selalu sama: bawel, yapping tiada habisnya, manja, dan gerakan tambahan yang cuma kamu yang punya.',
+      'Sudah lebih dari setahun, dan jujur aku masih suka senyum sendiri tiap inget kebiasaanmu. Bawelmu, yapping yang nggak ada remnya, sikap manjamu, sampai gerakan tambahan kamu yang absurd tapi entah kenapa selalu bikin hari yang berat terasa ringan.',
     tone: 'light',
     backdrop: BACKDROP_ASSETS.clouds,
     station: [3.2, 0, -14],
@@ -90,7 +90,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     label: 'BAB 03 · OBROLAN PANJANG',
     title: 'Pelan-Pelan Menjadi Kita',
     story:
-      'Dari yang awalnya hanya menemani bermain, kini kamu menjadi orang yang paling aku tunggu ceritanya setiap hari. Di balik cerewetmu, kamu selalu begitu pengertian.',
+      'Dulu cuma nemenin main biar nggak sepi. Sekarang rasanya aneh banget kalau sehari nggak dengar cerita kamu. Di balik cerewetnya, kamu selalu punya cara halus buat bikin aku merasa didengar, ditenangkan, dan pulang.',
     tone: 'dark',
     backdrop: BACKDROP_ASSETS.path,
     station: [-2.8, 0, -28],
@@ -114,7 +114,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     label: 'BAB 04 · SOAL JARAK',
     title: 'Di Antara Call Suara & Chat',
     story:
-      'LDR memang tidak selalu mudah. Selama ini kita hanya saling menemukan lewat call suara dan chat—aku benar-benar ingin bertemu langsung, video call bersama, dan menerima kiriman pap darimu.',
+      'Kadang ada malam yang bikin dada agak sesak juga. LDR itu nggak selalu gampang, apalagi selama ini kita cuma bisa saling nemuin lewat call suara sama chat. Aku kangen banget rasanya bisa ketemu langsung, ngobrol lewat video call, atau sesimpel dikirimin pap dari kamu.',
     tone: 'dark',
     backdrop: BACKDROP_ASSETS.aerial,
     station: [2.4, 0, -42],
@@ -138,7 +138,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     label: 'BAB 05 · BERBEDA TAPI SERASI',
     title: 'Saling Melengkapi',
     story:
-      'Kita mungkin tidak selalu memiliki warna dan sifat yang sama. Namun justru di situlah nyamannya—dua sisi berbeda yang tetap memilih berjalan beriringan.',
+      'Kita emang nggak selalu sama. Kadang beda pendapat, kadang sifatnya bertolak belakang. Tapi anehnya, justru di situ letak nyamannya. Dua orang yang beda warna, tapi tiap kali ditanya mau jalan sama siapa, jawabannya tetap sama.',
     tone: 'dark',
     backdrop: BACKDROP_ASSETS.path,
     station: [-3.0, 0, -56],
@@ -162,7 +162,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     label: 'BAB 06 · DOA DI UMUR 21',
     title: 'Makin Dewasa & Menghargai',
     story:
-      'Di usiamu yang ke-21 ini, aku berharap kamu tumbuh semakin dewasa, semakin baik, dan lebih menghargai setiap hal kecil di sekitarmu.',
+      'Di umur 21 ini, aku cuma pengin kamu baik-baik saja di mana pun kamu berada. Semoga kamu tumbuh makin dewasa, makin kuat kalau lagi capek, dan bisa lebih menghargai hal-hal kecil yang pelan-pelan selalu ada buatmu.',
     tone: 'light',
     backdrop: BACKDROP_ASSETS.clouds,
     station: [2.6, 0, -70],
@@ -186,7 +186,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     label: 'BAB 07 · 22 DESEMBER 2026',
     title: 'Ulang Tahun Kedua Bersama',
     story:
-      'Hari ini kamu genap 21 tahun—ulang tahunmu yang kedua yang kita rayakan bersama. Selamat ulang tahun, Natalia Diana Christy.',
+      'Hari ini kamu resmi 21 tahun. Nggak kerasa banget, ini sudah ulang tahun kamu yang kedua yang kita rayain bareng. Terima kasih ya sudah tetap tinggal sejauh ini. Selamat ulang tahun, Natalia Diana Christy.',
     tone: 'dark',
     backdrop: BACKDROP_ASSETS.aerial,
     station: [-1.8, 0, -84],
@@ -211,7 +211,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     label: 'BAB 08 · KE DEPANNYA',
     title: 'Semoga Segera Bertemu',
     story:
-      'Aku ingin kamu semakin menyayangiku. Masih banyak hal sederhana yang ingin aku jalani bersamamu—bukan lagi sebatas di dalam game atau di balik layar.',
+      'Kalau boleh minta satu hal sederhana ke depannya, aku cuma mau kamu makin sayang sama aku, pelan-pelan tapi pasti. Masih banyak hal receh yang pengin banget aku lakuin bareng kamu nanti, bukan cuma lewat game atau layar HP lagi.',
     tone: 'dark',
     backdrop: BACKDROP_ASSETS.path,
     station: [2.0, 0, -98],
@@ -235,7 +235,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     label: '22 · 12 · 2026 · PENUTUP',
     title: 'Selamat Ulang Tahun ke-21, Cina',
     story:
-      'Terima kasih sudah bertahan dan berjalan bersamaku selama lebih dari setahun ini. Sehat selalu, bahagia terus, dan tetaplah menjadi Cina yang aku sayang.',
+      'Terima kasih ya sudah bertahan sejauh ini, buat semua tawa, semua yapping malam, dan semua rindu yang kita simpan bareng. Sehat selalu, bahagia terus, dan jangan berubah jadi orang lain. Tetap jadi Cina yang aku sayang.',
     tone: 'light',
     backdrop: BACKDROP_ASSETS.clouds,
     station: [0, 0, -112],
