@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMotionValue, useSpring } from 'motion/react';
 import { Volume2, VolumeX } from 'lucide-react';
+import { AtmosphereOverlay } from './components/AtmosphereOverlay';
 import { FilmHud } from './components/FilmHud';
 import { Opening, type OpeningStage } from './components/Opening';
 import { PaperPlaneTransition } from './components/PaperPlaneTransition';
@@ -253,6 +254,8 @@ export default function App() {
     >
       <audio ref={introAudioRef} src={AUDIO_TRACKS.intro} loop preload="auto" />
       <audio ref={storyAudioRef} src={AUDIO_TRACKS.story} loop preload="auto" />
+
+      <AtmosphereOverlay />
 
       <button
         type="button"
