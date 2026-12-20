@@ -23,8 +23,9 @@ export default function App() {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const introAudioRef = useRef<HTMLAudioElement | null>(null);
   const storyAudioRef = useRef<HTMLAudioElement | null>(null);
-  const fadeRafRef = useRef<number | null>(null);
+  const fadeTimerRef = useRef<number | null>(null);
   const startedRef = useRef(false);
+  const [worldMounted, setWorldMounted] = useState(false);
 
   const rawProgress = useMotionValue(0);
   const smoothProgress = useSpring(rawProgress, {
@@ -37,15 +38,15 @@ export default function App() {
   const pointerY = useMotionValue(0);
 
   const cancelFade = () => {
-    if (fadeRafRef.current !== null) {
-      cancelAnimationFrame(fadeRafRef.current);
-      fadeRafRef.current = null;
+    if (fadeTimerRef.current !== null) {
+      window.clearInterval(fadeTimerRef.current);
+      fadeTimerRef.current = null;
     }
   };
 
-  /** Smoothly crossfades volume between intro piano and main romantic track. */
+  /** Smoothly crossfades volume using setInterval so it stays steady even during WebGL mount. */
   const crossfadeAudio = useCallback(
-    (to: 'intro' | 'story', durationMs = 2400) => {
+    (to: 'intro' | 'story', durationMs = 4200) => {
       const intro = introAudioRef.current;
       const story = storyAudioRef.current;
       if (!intro || !story) return;
@@ -70,21 +71,17 @@ export default function App() {
       }
 
       const t0 = performance.now();
-      const step = (now: number) => {
-        const k = Math.min(1, (now - t0) / durationMs);
-        // Smooth equal-power-ish ease
+      fadeTimerRef.current = window.setInterval(() => {
+        const k = Math.min(1, (performance.now() - t0) / durationMs);
         const ease = 0.5 - 0.5 * Math.cos(Math.PI * k);
         incoming.volume = startInVol + (targetInVol - startInVol) * ease;
         outgoing.volume = Math.max(0, startOutVol * (1 - ease));
 
-        if (k < 1) {
-          fadeRafRef.current = requestAnimationFrame(step);
-        } else {
-          fadeRafRef.current = null;
+        if (k >= 1) {
+          cancelFade();
           if (!outgoing.paused) outgoing.pause();
         }
-      };
-      fadeRafRef.current = requestAnimationFrame(step);
+      }, 45);
     },
     [musicOn]
   );
@@ -93,6 +90,7 @@ export default function App() {
     return () => cancelFade();
   }, []);
 
+  // Only handle manual mute/unmute toggle here (never interrupt an active stage crossfade!)
   useEffect(() => {
     const intro = introAudioRef.current;
     const story = storyAudioRef.current;
@@ -101,10 +99,13 @@ export default function App() {
       cancelFade();
       intro.pause();
       story.pause();
-    } else if (startedRef.current) {
-      crossfadeAudio(stage === 'film' || stage === 'transition' ? 'story' : 'intro', 900);
+    } else if (startedRef.current && fadeTimerRef.current === null) {
+      const active = stage === 'film' || stage === 'transition' ? story : intro;
+      active.volume = stage === 'film' || stage === 'transition' ? STORY_VOL : INTRO_VOL;
+      active.play().catch(() => {});
     }
-  }, [musicOn, stage, crossfadeAudio]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [musicOn]);
 
   const handlePointerMove = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
@@ -213,20 +214,26 @@ export default function App() {
     return () => cancelAnimationFrame(rafId);
   }, [stage, autoPlay]);
 
+  // Delay mounting the heavy WebGL world until 1.8s into the transition
+  // so the letter-fold animation runs smoothly at 60 FPS without main-thread stalls.
+  useEffect(() => {
+    if (stage !== 'transition') return;
+    const id = window.setTimeout(() => setWorldMounted(true), 1800);
+    return () => window.clearTimeout(id);
+  }, [stage]);
+
   const handleStartFilm = useCallback(() => {
     rawProgress.set(0);
     setActiveIndex(0);
     setAutoPlay(false);
-    // Start smooth audio crossfade synced to the 4.6s letter-fold & paper-plane flight
-    crossfadeAudio('story', reducedMotion ? 300 : 4200);
-    if (reducedMotion) {
-      setStage('film');
-    } else {
-      setStage('transition');
-    }
-  }, [rawProgress, crossfadeAudio, reducedMotion]);
+    setWorldMounted(false);
+    // Always play the requested letter-fold -> paper-plane transition and smooth 4.5s crossfade
+    crossfadeAudio('story', 4500);
+    setStage('transition');
+  }, [rawProgress, crossfadeAudio]);
 
   const handleTransitionComplete = useCallback(() => {
+    setWorldMounted(true);
     setStage('film');
     window.requestAnimationFrame(() => {
       if (scrollerRef.current) scrollerRef.current.scrollTop = 0;
@@ -271,8 +278,8 @@ export default function App() {
         />
       )}
 
-      {/* Pre-mount 3D world underneath during the paper-plane flight so landing is instant */}
-      {(stage === 'transition' || stage === 'film') && (
+      {/* Mount 3D world smoothly after the letter finishes folding into the paper plane */}
+      {(stage === 'film' || (stage === 'transition' && worldMounted)) && (
         <div
           ref={scrollerRef}
           onScroll={handleScroll}
