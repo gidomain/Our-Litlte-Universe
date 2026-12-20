@@ -3,3 +3,7 @@ dist
 .DS_Store
 *.local
 *.tsbuildinfo
+quantum-love-assets.zip
+.audit/
+.render-output/
+.media-src/

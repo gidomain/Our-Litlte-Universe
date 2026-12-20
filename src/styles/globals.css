@@ -2,48 +2,48 @@
 
 @theme {
   /* Core Palette */
-  --color-warm-ivory: #F7F1E8;
-  --color-soft-champagne: #E8D8BC;
-  --color-muted-blush: #E8C9C7;
-  --color-dusty-rose: #C99498;
-  --color-burgundy: #713D4B;
-  --color-cocoa-brown: #604B46;
-  --color-deep-midnight: #211F2B;
-  --color-soft-gold: #D7B982;
+  --color-warm-ivory: #F6F4FA;
+  --color-soft-champagne: #E4E0F0;
+  --color-muted-blush: #DED6F3;
+  --color-dusty-rose: #8B7CD4;
+  --color-burgundy: #127A76;
+  --color-cocoa-brown: #42475E;
+  --color-deep-midnight: #13162A;
+  --color-soft-gold: #E0A474;
 
   /* Light Semantic Tokens */
-  --color-light-primary: #713D4B;
+  --color-light-primary: #127A76;
   --color-light-on-primary: #FFFFFF;
-  --color-light-primary-container: #E8C9C7;
-  --color-light-on-primary-container: #360D1A;
-  --color-light-secondary: #643B3F;
+  --color-light-primary-container: #D2F0EC;
+  --color-light-on-primary-container: #0A3B39;
+  --color-light-secondary: #5F4FA3;
   --color-light-on-secondary: #FFFFFF;
-  --color-light-secondary-container: #E8D8BC;
-  --color-light-on-secondary-container: #3E2C28;
-  --color-light-surface: #F7F1E8;
-  --color-light-surface-container-low: #F3EADF;
-  --color-light-surface-container: #EDE1D1;
-  --color-light-surface-container-high: #E8D8BC;
-  --color-light-on-surface: #3E2C28;
-  --color-light-on-surface-variant: #604B46;
-  --color-light-outline: #A58B85;
-  --color-light-outline-variant: #DDC0BA;
+  --color-light-secondary-container: #E4E0F0;
+  --color-light-on-secondary-container: #26243D;
+  --color-light-surface: #F6F4FA;
+  --color-light-surface-container-low: #F0EDF6;
+  --color-light-surface-container: #E8E3F2;
+  --color-light-surface-container-high: #DED8EC;
+  --color-light-on-surface: #1F2235;
+  --color-light-on-surface-variant: #4A4E68;
+  --color-light-outline: #8D8DA6;
+  --color-light-outline-variant: #CECCE0;
 
   /* Nocturnal Semantic Tokens */
-  --color-dark-primary: #E1C28B;
-  --color-dark-on-primary: #261900;
-  --color-dark-primary-container: #4F212F;
-  --color-dark-on-primary-container: #FFD9E0;
-  --color-dark-secondary: #D39DA1;
-  --color-dark-on-secondary: #311115;
-  --color-dark-surface: #211F2B;
-  --color-dark-surface-container-low: #292635;
-  --color-dark-surface-container: #312E40;
-  --color-dark-surface-container-high: #3B374D;
-  --color-dark-on-surface: #F7F1E8;
-  --color-dark-on-surface-variant: #E8D8BC;
-  --color-dark-outline: #9E8C8F;
-  --color-dark-outline-variant: #514346;
+  --color-dark-primary: #6FE0D3;
+  --color-dark-on-primary: #082E2B;
+  --color-dark-primary-container: #1A4B4A;
+  --color-dark-on-primary-container: #C9FAF3;
+  --color-dark-secondary: #C2B2FF;
+  --color-dark-on-secondary: #231A4D;
+  --color-dark-surface: #13162A;
+  --color-dark-surface-container-low: #1B1F38;
+  --color-dark-surface-container: #232846;
+  --color-dark-surface-container-high: #2D3256;
+  --color-dark-on-surface: #F2F3FA;
+  --color-dark-on-surface-variant: #D5D4E8;
+  --color-dark-outline: #7F82A0;
+  --color-dark-outline-variant: #3D415E;
 
   /* Typography */
   --font-display: "Cormorant Garamond", Georgia, serif;

@@ -1,0 +1,494 @@
+﻿[
+    {
+        "file":  "BG_01_QUANTUM_AWAKENING.jpg",
+        "path":  "/assets/backgrounds/BG_01_QUANTUM_AWAKENING.jpg"
+    },
+    {
+        "file":  "BG_02_QUANTUM_PORTAL.jpg",
+        "path":  "/assets/backgrounds/BG_02_QUANTUM_PORTAL.jpg"
+    },
+    {
+        "file":  "BG_03_TWO_SOULS_ONE_UNIVERSE.jpg",
+        "path":  "/assets/backgrounds/BG_03_TWO_SOULS_ONE_UNIVERSE.jpg"
+    },
+    {
+        "file":  "BG_04_BIRTHDAY_MOMENT.jpg",
+        "path":  "/assets/backgrounds/BG_04_BIRTHDAY_MOMENT.jpg"
+    },
+    {
+        "file":  "BG_05_OUR_LITTLE_GALAXY.jpg",
+        "path":  "/assets/backgrounds/BG_05_OUR_LITTLE_GALAXY.jpg"
+    },
+    {
+        "file":  "BG_06_LOVE_THROUGH_DIMENSIONS.jpg",
+        "path":  "/assets/backgrounds/BG_06_LOVE_THROUGH_DIMENSIONS.jpg"
+    },
+    {
+        "file":  "BG_07_THE_FINAL_LIGHT.jpg",
+        "path":  "/assets/backgrounds/BG_07_THE_FINAL_LIGHT.jpg"
+    },
+    {
+        "file":  "BIRTHDAY_BALLOONS_01.png",
+        "path":  "/assets/birthday/BIRTHDAY_BALLOONS_01.png"
+    },
+    {
+        "file":  "BIRTHDAY_CAKE_01.png",
+        "path":  "/assets/birthday/BIRTHDAY_CAKE_01.png"
+    },
+    {
+        "file":  "BIRTHDAY_CONFETTI_01.png",
+        "path":  "/assets/birthday/BIRTHDAY_CONFETTI_01.png"
+    },
+    {
+        "file":  "BIRTHDAY_DECORATIONS_01.png",
+        "path":  "/assets/birthday/BIRTHDAY_DECORATIONS_01.png"
+    },
+    {
+        "file":  "BIRTHDAY_DECORATIONS_02.png",
+        "path":  "/assets/birthday/BIRTHDAY_DECORATIONS_02.png"
+    },
+    {
+        "file":  "BIRTHDAY_GIFT_01.png",
+        "path":  "/assets/birthday/BIRTHDAY_GIFT_01.png"
+    },
+    {
+        "file":  "BIRTHDAY_GLOW_01.png",
+        "path":  "/assets/birthday/BIRTHDAY_GLOW_01.png"
+    },
+    {
+        "file":  "COUPLE_ANGEL_DEMON_01.png",
+        "path":  "/assets/characters/couple/COUPLE_ANGEL_DEMON_01.png"
+    },
+    {
+        "file":  "COUPLE_BACK_TO_BACK_01.png",
+        "path":  "/assets/characters/couple/COUPLE_BACK_TO_BACK_01.png"
+    },
+    {
+        "file":  "COUPLE_BATIK_01.png",
+        "path":  "/assets/characters/couple/COUPLE_BATIK_01.png"
+    },
+    {
+        "file":  "COUPLE_BEAR_01.png",
+        "path":  "/assets/characters/couple/COUPLE_BEAR_01.png"
+    },
+    {
+        "file":  "COUPLE_BRITISH_01.png",
+        "path":  "/assets/characters/couple/COUPLE_BRITISH_01.png"
+    },
+    {
+        "file":  "COUPLE_CELEBRATING_BIRTHDAY_01.png",
+        "path":  "/assets/characters/couple/COUPLE_CELEBRATING_BIRTHDAY_01.png"
+    },
+    {
+        "file":  "COUPLE_CHIBI_CART_01.png",
+        "path":  "/assets/characters/couple/COUPLE_CHIBI_CART_01.png"
+    },
+    {
+        "file":  "COUPLE_FLOATING_01.png",
+        "path":  "/assets/characters/couple/COUPLE_FLOATING_01.png"
+    },
+    {
+        "file":  "COUPLE_GOTHIC_FLAME_01.png",
+        "path":  "/assets/characters/couple/COUPLE_GOTHIC_FLAME_01.png"
+    },
+    {
+        "file":  "COUPLE_HOLDING_CAKE_01.png",
+        "path":  "/assets/characters/couple/COUPLE_HOLDING_CAKE_01.png"
+    },
+    {
+        "file":  "COUPLE_HOLDING_HANDS_01.png",
+        "path":  "/assets/characters/couple/COUPLE_HOLDING_HANDS_01.png"
+    },
+    {
+        "file":  "COUPLE_HUGGING_01.png",
+        "path":  "/assets/characters/couple/COUPLE_HUGGING_01.png"
+    },
+    {
+        "file":  "COUPLE_INSIDE_QUANTUM_PORTAL_01.png",
+        "path":  "/assets/characters/couple/COUPLE_INSIDE_QUANTUM_PORTAL_01.png"
+    },
+    {
+        "file":  "COUPLE_LOOKING_AT_CAMERA_01.png",
+        "path":  "/assets/characters/couple/COUPLE_LOOKING_AT_CAMERA_01.png"
+    },
+    {
+        "file":  "COUPLE_LOOKING_AT_EACH_OTHER_01.png",
+        "path":  "/assets/characters/couple/COUPLE_LOOKING_AT_EACH_OTHER_01.png"
+    },
+    {
+        "file":  "COUPLE_MANGA_01.png",
+        "path":  "/assets/characters/couple/COUPLE_MANGA_01.png"
+    },
+    {
+        "file":  "COUPLE_ROMANTIC_01.png",
+        "path":  "/assets/characters/couple/COUPLE_ROMANTIC_01.png"
+    },
+    {
+        "file":  "COUPLE_ROMANTIC_FINAL_01.png",
+        "path":  "/assets/characters/couple/COUPLE_ROMANTIC_FINAL_01.png"
+    },
+    {
+        "file":  "COUPLE_SITTING_01.png",
+        "path":  "/assets/characters/couple/COUPLE_SITTING_01.png"
+    },
+    {
+        "file":  "COUPLE_SNOWMAN_01.png",
+        "path":  "/assets/characters/couple/COUPLE_SNOWMAN_01.png"
+    },
+    {
+        "file":  "COUPLE_STANDING_01.png",
+        "path":  "/assets/characters/couple/COUPLE_STANDING_01.png"
+    },
+    {
+        "file":  "COUPLE_SURROUNDED_BY_PARTICLES_01.png",
+        "path":  "/assets/characters/couple/COUPLE_SURROUNDED_BY_PARTICLES_01.png"
+    },
+    {
+        "file":  "COUPLE_WALKING_01.png",
+        "path":  "/assets/characters/couple/COUPLE_WALKING_01.png"
+    },
+    {
+        "file":  "COUPLE_Y2K_EDGY_01.png",
+        "path":  "/assets/characters/couple/COUPLE_Y2K_EDGY_01.png"
+    },
+    {
+        "file":  "EXPR_FEMALE_CUTE_01.png",
+        "path":  "/assets/characters/expressions/EXPR_FEMALE_CUTE_01.png"
+    },
+    {
+        "file":  "EXPR_FEMALE_HAPPY_01.png",
+        "path":  "/assets/characters/expressions/EXPR_FEMALE_HAPPY_01.png"
+    },
+    {
+        "file":  "EXPR_FEMALE_ROMANTIC_01.png",
+        "path":  "/assets/characters/expressions/EXPR_FEMALE_ROMANTIC_01.png"
+    },
+    {
+        "file":  "EXPR_FEMALE_SURPRISED_01.png",
+        "path":  "/assets/characters/expressions/EXPR_FEMALE_SURPRISED_01.png"
+    },
+    {
+        "file":  "EXPR_MALE_CUTE_01.png",
+        "path":  "/assets/characters/expressions/EXPR_MALE_CUTE_01.png"
+    },
+    {
+        "file":  "EXPR_MALE_HAPPY_01.png",
+        "path":  "/assets/characters/expressions/EXPR_MALE_HAPPY_01.png"
+    },
+    {
+        "file":  "EXPR_MALE_ROMANTIC_01.png",
+        "path":  "/assets/characters/expressions/EXPR_MALE_ROMANTIC_01.png"
+    },
+    {
+        "file":  "EXPR_MALE_SURPRISED_01.png",
+        "path":  "/assets/characters/expressions/EXPR_MALE_SURPRISED_01.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_ANGEL_01.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_ANGEL_01.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_BEAR_PEACE_01.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_BEAR_PEACE_01.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_BEAR_STAND_01.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_BEAR_STAND_01.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_BRITISH_ZEPETO_01.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_BRITISH_ZEPETO_01.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_CUTE_11.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_CUTE_11.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_FLOATING_06.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_FLOATING_06.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_GOTHIC_FLAME_01.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_GOTHIC_FLAME_01.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_HAPPY_10.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_HAPPY_10.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_HOLDING_FLOWERS_08.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_HOLDING_FLOWERS_08.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_LOOKING_AT_PARTNER_07.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_LOOKING_AT_PARTNER_07.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_LOOKING_UPWARD_14.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_LOOKING_UPWARD_14.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_REACHING_HAND_15.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_REACHING_HAND_15.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_ROMANTIC_09.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_ROMANTIC_09.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_SITTING_05.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_SITTING_05.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_SNOWMAN_01.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_SNOWMAN_01.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_STANDING_01.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_STANDING_01.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_STANDING_BACK_03.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_STANDING_BACK_03.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_STANDING_SIDE_02.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_STANDING_SIDE_02.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_SURPRISED_12.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_SURPRISED_12.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_WALKING_04.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_WALKING_04.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_WAVING_13.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_WAVING_13.png"
+    },
+    {
+        "file":  "CHAR_FEMALE_Y2K_ZEPETO_01.png",
+        "path":  "/assets/characters/female/CHAR_FEMALE_Y2K_ZEPETO_01.png"
+    },
+    {
+        "file":  "CHAR_MALE_BEAR_CHIN_01.png",
+        "path":  "/assets/characters/male/CHAR_MALE_BEAR_CHIN_01.png"
+    },
+    {
+        "file":  "CHAR_MALE_BEAR_STAND_01.png",
+        "path":  "/assets/characters/male/CHAR_MALE_BEAR_STAND_01.png"
+    },
+    {
+        "file":  "CHAR_MALE_BRITISH_ZEPETO_01.png",
+        "path":  "/assets/characters/male/CHAR_MALE_BRITISH_ZEPETO_01.png"
+    },
+    {
+        "file":  "CHAR_MALE_CUTE_11.png",
+        "path":  "/assets/characters/male/CHAR_MALE_CUTE_11.png"
+    },
+    {
+        "file":  "CHAR_MALE_DEMON_01.png",
+        "path":  "/assets/characters/male/CHAR_MALE_DEMON_01.png"
+    },
+    {
+        "file":  "CHAR_MALE_FLOATING_06.png",
+        "path":  "/assets/characters/male/CHAR_MALE_FLOATING_06.png"
+    },
+    {
+        "file":  "CHAR_MALE_GOTHIC_FLAME_01.png",
+        "path":  "/assets/characters/male/CHAR_MALE_GOTHIC_FLAME_01.png"
+    },
+    {
+        "file":  "CHAR_MALE_HAPPY_10.png",
+        "path":  "/assets/characters/male/CHAR_MALE_HAPPY_10.png"
+    },
+    {
+        "file":  "CHAR_MALE_HOLDING_FLOWERS_08.png",
+        "path":  "/assets/characters/male/CHAR_MALE_HOLDING_FLOWERS_08.png"
+    },
+    {
+        "file":  "CHAR_MALE_LOOKING_AT_PARTNER_07.png",
+        "path":  "/assets/characters/male/CHAR_MALE_LOOKING_AT_PARTNER_07.png"
+    },
+    {
+        "file":  "CHAR_MALE_LOOKING_UPWARD_14.png",
+        "path":  "/assets/characters/male/CHAR_MALE_LOOKING_UPWARD_14.png"
+    },
+    {
+        "file":  "CHAR_MALE_MANGA_01.png",
+        "path":  "/assets/characters/male/CHAR_MALE_MANGA_01.png"
+    },
+    {
+        "file":  "CHAR_MALE_REACHING_HAND_15.png",
+        "path":  "/assets/characters/male/CHAR_MALE_REACHING_HAND_15.png"
+    },
+    {
+        "file":  "CHAR_MALE_ROMANTIC_09.png",
+        "path":  "/assets/characters/male/CHAR_MALE_ROMANTIC_09.png"
+    },
+    {
+        "file":  "CHAR_MALE_SITTING_05.png",
+        "path":  "/assets/characters/male/CHAR_MALE_SITTING_05.png"
+    },
+    {
+        "file":  "CHAR_MALE_SNOWMAN_01.png",
+        "path":  "/assets/characters/male/CHAR_MALE_SNOWMAN_01.png"
+    },
+    {
+        "file":  "CHAR_MALE_STANDING_01.png",
+        "path":  "/assets/characters/male/CHAR_MALE_STANDING_01.png"
+    },
+    {
+        "file":  "CHAR_MALE_STANDING_BACK_03.png",
+        "path":  "/assets/characters/male/CHAR_MALE_STANDING_BACK_03.png"
+    },
+    {
+        "file":  "CHAR_MALE_STANDING_SIDE_02.png",
+        "path":  "/assets/characters/male/CHAR_MALE_STANDING_SIDE_02.png"
+    },
+    {
+        "file":  "CHAR_MALE_SURPRISED_12.png",
+        "path":  "/assets/characters/male/CHAR_MALE_SURPRISED_12.png"
+    },
+    {
+        "file":  "CHAR_MALE_WALKING_04.png",
+        "path":  "/assets/characters/male/CHAR_MALE_WALKING_04.png"
+    },
+    {
+        "file":  "CHAR_MALE_WAVING_13.png",
+        "path":  "/assets/characters/male/CHAR_MALE_WAVING_13.png"
+    },
+    {
+        "file":  "CHAR_MALE_Y2K_ZEPETO_01.png",
+        "path":  "/assets/characters/male/CHAR_MALE_Y2K_ZEPETO_01.png"
+    },
+    {
+        "file":  "DECO_CONSTELLATION_01.png",
+        "path":  "/assets/decorative/DECO_CONSTELLATION_01.png"
+    },
+    {
+        "file":  "DECO_FILM_GRAIN_01.png",
+        "path":  "/assets/decorative/DECO_FILM_GRAIN_01.png"
+    },
+    {
+        "file":  "DECO_LENS_FLARE_01.png",
+        "path":  "/assets/decorative/DECO_LENS_FLARE_01.png"
+    },
+    {
+        "file":  "DECO_LIGHT_LEAK_01.png",
+        "path":  "/assets/decorative/DECO_LIGHT_LEAK_01.png"
+    },
+    {
+        "file":  "DECO_VIGNETTE_01.png",
+        "path":  "/assets/decorative/DECO_VIGNETTE_01.png"
+    },
+    {
+        "file":  "QUANTUM_ENV_COSMIC_TUNNEL_01.jpg",
+        "path":  "/assets/quantum/environments/QUANTUM_ENV_COSMIC_TUNNEL_01.jpg"
+    },
+    {
+        "file":  "QUANTUM_ENV_DIMENSIONAL_PORTAL_01.jpg",
+        "path":  "/assets/quantum/environments/QUANTUM_ENV_DIMENSIONAL_PORTAL_01.jpg"
+    },
+    {
+        "file":  "QUANTUM_ENV_DIMENSIONAL_PORTAL_02.jpg",
+        "path":  "/assets/quantum/environments/QUANTUM_ENV_DIMENSIONAL_PORTAL_02.jpg"
+    },
+    {
+        "file":  "QUANTUM_CRYSTAL_01.png",
+        "path":  "/assets/quantum/objects/QUANTUM_CRYSTAL_01.png"
+    },
+    {
+        "file":  "QUANTUM_CRYSTAL_02.png",
+        "path":  "/assets/quantum/objects/QUANTUM_CRYSTAL_02.png"
+    },
+    {
+        "file":  "QUANTUM_ENERGY_RING_01.png",
+        "path":  "/assets/quantum/objects/QUANTUM_ENERGY_RING_01.png"
+    },
+    {
+        "file":  "QUANTUM_GLASS_PANEL_01.png",
+        "path":  "/assets/quantum/objects/QUANTUM_GLASS_PANEL_01.png"
+    },
+    {
+        "file":  "QUANTUM_HEART_01.png",
+        "path":  "/assets/quantum/objects/QUANTUM_HEART_01.png"
+    },
+    {
+        "file":  "QUANTUM_HEART_02.png",
+        "path":  "/assets/quantum/objects/QUANTUM_HEART_02.png"
+    },
+    {
+        "file":  "QUANTUM_IRIDESCENT_SPHERE_01.png",
+        "path":  "/assets/quantum/objects/QUANTUM_IRIDESCENT_SPHERE_01.png"
+    },
+    {
+        "file":  "QUANTUM_LIQUID_GLASS_01.png",
+        "path":  "/assets/quantum/objects/QUANTUM_LIQUID_GLASS_01.png"
+    },
+    {
+        "file":  "QUANTUM_ORB_01.png",
+        "path":  "/assets/quantum/objects/QUANTUM_ORB_01.png"
+    },
+    {
+        "file":  "QUANTUM_ORB_02.png",
+        "path":  "/assets/quantum/objects/QUANTUM_ORB_02.png"
+    },
+    {
+        "file":  "QUANTUM_ORB_CLUSTER_01.png",
+        "path":  "/assets/quantum/objects/QUANTUM_ORB_CLUSTER_01.png"
+    },
+    {
+        "file":  "QUANTUM_ORGANIC_SHAPE_01.png",
+        "path":  "/assets/quantum/objects/QUANTUM_ORGANIC_SHAPE_01.png"
+    },
+    {
+        "file":  "QUANTUM_PLATFORM_01.png",
+        "path":  "/assets/quantum/objects/QUANTUM_PLATFORM_01.png"
+    },
+    {
+        "file":  "QUANTUM_SCULPTURE_01.png",
+        "path":  "/assets/quantum/objects/QUANTUM_SCULPTURE_01.png"
+    },
+    {
+        "file":  "QUANTUM_COSMIC_ENERGY_01.png",
+        "path":  "/assets/quantum/particles/QUANTUM_COSMIC_ENERGY_01.png"
+    },
+    {
+        "file":  "QUANTUM_LIGHT_TRAIL_01.png",
+        "path":  "/assets/quantum/particles/QUANTUM_LIGHT_TRAIL_01.png"
+    },
+    {
+        "file":  "QUANTUM_PARTICLES_01.png",
+        "path":  "/assets/quantum/particles/QUANTUM_PARTICLES_01.png"
+    },
+    {
+        "file":  "QUANTUM_PARTICLES_02.png",
+        "path":  "/assets/quantum/particles/QUANTUM_PARTICLES_02.png"
+    },
+    {
+        "file":  "QUANTUM_PARTICLES_03.png",
+        "path":  "/assets/quantum/particles/QUANTUM_PARTICLES_03.png"
+    },
+    {
+        "file":  "QUANTUM_PARTICLES_04.png",
+        "path":  "/assets/quantum/particles/QUANTUM_PARTICLES_04.png"
+    },
+    {
+        "file":  "QUANTUM_STARFIELD_01.png",
+        "path":  "/assets/quantum/particles/QUANTUM_STARFIELD_01.png"
+    },
+    {
+        "file":  "QUANTUM_PORTAL_01.png",
+        "path":  "/assets/quantum/portals/QUANTUM_PORTAL_01.png"
+    },
+    {
+        "file":  "QUANTUM_PORTAL_02.png",
+        "path":  "/assets/quantum/portals/QUANTUM_PORTAL_02.png"
+    },
+    {
+        "file":  "QUANTUM_PORTAL_03.png",
+        "path":  "/assets/quantum/portals/QUANTUM_PORTAL_03.png"
+    }
+]

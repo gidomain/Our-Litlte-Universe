@@ -1,99 +1,244 @@
-import { lazy, Suspense, useEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Chapter01Opening } from './chapters/Chapter01Opening';
-import { Chapter02Letter } from './chapters/Chapter02Letter';
-import { Chapter03Memories } from './chapters/Chapter03Memories';
-import { Chapter04LoveNotes } from './chapters/Chapter04LoveNotes';
-import { StoryDock } from './components/controls/StoryDock';
-import { CinematicPetalCanvas } from './components/motion/CinematicPetalCanvas';
-import { FloatingChapterNav } from './components/navigation/FloatingChapterNav';
-import { ReadingProgressBar } from './components/navigation/ReadingProgressBar';
-import { useStoryController } from './hooks/useStoryController';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useMotionValue, useSpring } from 'motion/react';
+import { Volume2, VolumeX } from 'lucide-react';
+import { FilmHud } from './components/FilmHud';
+import { Opening, type OpeningStage } from './components/Opening';
+import { WorldCanvas } from './components/WorldCanvas';
+import { AUDIO_TRACKS } from './content/assets';
+import { STORY_CHAPTERS } from './content/story';
+import { useReducedMotion } from './hooks/useReducedMotion';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const Chapter05Gallery = lazy(() =>
-  import('./chapters/Chapter05Gallery').then((m) => ({ default: m.Chapter05Gallery }))
-);
-const Chapter05bVideoMemory = lazy(() =>
-  import('./chapters/Chapter05bVideoMemory').then((m) => ({ default: m.Chapter05bVideoMemory }))
-);
-const Chapter06Surprise = lazy(() =>
-  import('./chapters/Chapter06Surprise').then((m) => ({ default: m.Chapter06Surprise }))
-);
-const Chapter07BirthdayWish = lazy(() =>
-  import('./chapters/Chapter07BirthdayWish').then((m) => ({ default: m.Chapter07BirthdayWish }))
-);
-const Chapter08FinalLetter = lazy(() =>
-  import('./chapters/Chapter08FinalLetter').then((m) => ({ default: m.Chapter08FinalLetter }))
-);
-
-function SceneFallback({ id, nocturnal = false }: { id: string; nocturnal?: boolean }) {
-  return (
-    <section
-      id={id}
-      aria-busy="true"
-      className={`min-h-[100dvh] w-full ${
-        nocturnal ? 'bg-dark-surface' : 'bg-light-surface'
-      }`}
-    />
-  );
-}
-
-function RefreshTriggerOnReady() {
-  useEffect(() => {
-    const id = window.setTimeout(() => ScrollTrigger.refresh(), 120);
-    return () => window.clearTimeout(id);
-  }, []);
-  return null;
-}
+type AppStage = OpeningStage | 'film';
 
 export default function App() {
-  useStoryController(true);
+  const [stage, setStage] = useState<AppStage>('sealed');
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(false);
+  const [musicOn, setMusicOn] = useState(true);
+  const reducedMotion = useReducedMotion();
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const currentTrackRef = useRef<string>('');
+
+  // Plays intro track on envelope/letter and switches cleanly to story track in chapters
+  const playTrack = useCallback(
+    (track: 'intro' | 'story') => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      const src = AUDIO_TRACKS[track];
+      if (currentTrackRef.current !== src) {
+        currentTrackRef.current = src;
+        audio.src = src;
+        audio.loop = true;
+      }
+      audio.volume = track === 'intro' ? 0.35 : 0.45;
+      if (musicOn) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    },
+    [musicOn]
+  );
 
   useEffect(() => {
-    const refreshId = window.setTimeout(() => ScrollTrigger.refresh(), 250);
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
-    return () => {
-      window.clearTimeout(refreshId);
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (!musicOn) {
+      audio.pause();
+      return;
+    }
+    if (currentTrackRef.current) {
+      audio.play().catch(() => {});
+    }
+  }, [musicOn]);
+
+  const rawProgress = useMotionValue(0);
+  const smoothProgress = useSpring(rawProgress, {
+    stiffness: reducedMotion ? 1000 : 75,
+    damping: reducedMotion ? 100 : 24,
+    restDelta: 0.0005,
+  });
+
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+
+  const handlePointerMove = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (e.pointerType !== 'mouse') return;
+      pointerX.set((e.clientX / window.innerWidth) * 2 - 1);
+      pointerY.set((e.clientY / window.innerHeight) * 2 - 1);
+    },
+    [pointerX, pointerY]
+  );
+
+  // Envelope sealed -> opening -> letter transition
+  useEffect(() => {
+    if (stage !== 'opening') return;
+    const timer = window.setTimeout(() => setStage('letter'), reducedMotion ? 200 : 1350);
+    return () => window.clearTimeout(timer);
+  }, [stage, reducedMotion]);
+
+  const handleScroll = useCallback(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollHeight - el.clientHeight;
+    if (maxScroll > 0) {
+      rawProgress.set(Math.max(0, Math.min(1, el.scrollTop / maxScroll)));
+    }
+  }, [rawProgress]);
+
+  const jumpToChapter = useCallback(
+    (idx: number) => {
+      const clamped = Math.max(0, Math.min(STORY_CHAPTERS.length - 1, idx));
+      setAutoPlay(false);
+      const el = scrollerRef.current;
+      if (el) {
+        const maxScroll = el.scrollHeight - el.clientHeight;
+        const targetTop = (clamped / (STORY_CHAPTERS.length - 1)) * maxScroll;
+        el.scrollTo({ top: targetTop, behavior: reducedMotion ? 'auto' : 'smooth' });
+      }
+      rawProgress.set(clamped / (STORY_CHAPTERS.length - 1));
+      setActiveIndex(clamped);
+    },
+    [rawProgress, reducedMotion]
+  );
+
+  // Keyboard navigation while in film stage
+  useEffect(() => {
+    if (stage !== 'film') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') {
+        e.preventDefault();
+        jumpToChapter(activeIndex + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        jumpToChapter(activeIndex - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        jumpToChapter(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        jumpToChapter(STORY_CHAPTERS.length - 1);
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        setAutoPlay((p) => !p);
+      }
     };
-  }, []);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [stage, activeIndex, jumpToChapter]);
+
+  // Smooth auto-play through the 3D world
+  useEffect(() => {
+    if (stage !== 'film' || !autoPlay) return;
+    const el = scrollerRef.current;
+    if (!el) return;
+
+    let rafId = 0;
+    let lastTs = 0;
+    const step = (ts: number) => {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      const maxScroll = el.scrollHeight - el.clientHeight;
+      if (el.scrollTop < maxScroll - 2) {
+        el.scrollTop += dt * 110;
+        rafId = requestAnimationFrame(step);
+      } else {
+        setAutoPlay(false);
+      }
+    };
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [stage, autoPlay]);
+
+  const handleStartFilm = useCallback(() => {
+    rawProgress.set(0);
+    setActiveIndex(0);
+    setAutoPlay(false);
+    setStage('film');
+    playTrack('story');
+    window.requestAnimationFrame(() => {
+      if (scrollerRef.current) scrollerRef.current.scrollTop = 0;
+    });
+  }, [rawProgress, playTrack]);
+
+  const handleReplay = useCallback(() => {
+    setAutoPlay(false);
+    setStage('sealed');
+    playTrack('intro');
+  }, [playTrack]);
 
   return (
-    <div className="relative bg-light-surface text-light-on-surface">
-      <CinematicPetalCanvas />
-      <ReadingProgressBar />
-      <FloatingChapterNav />
-      <StoryDock />
+    <div
+      onPointerMove={handlePointerMove}
+      className="fixed inset-0 w-screen h-[100dvh] overflow-hidden select-none bg-[#0D1020]"
+    >
+      <audio ref={audioRef} preload="none" />
 
-      <main>
-        <Chapter01Opening />
-        <Chapter02Letter />
-        <Chapter03Memories />
-        <Chapter04LoveNotes />
+      <button
+        type="button"
+        onClick={() => {
+          const next = !musicOn;
+          setMusicOn(next);
+          if (next) playTrack(stage === 'film' ? 'story' : 'intro');
+        }}
+        aria-label={musicOn ? 'Matikan musik' : 'Nyalakan musik'}
+        className="fixed top-7 left-5 z-[60] inline-flex items-center gap-1.5 rounded-full bg-black/38 backdrop-blur-md border border-white/20 px-3 py-1.5 text-[10px] tracking-[0.1em] uppercase text-white/90 hover:bg-black/55 cursor-pointer transition-colors"
+      >
+        {musicOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+        <span className="hidden sm:inline">{musicOn ? 'Musik' : 'Mati'}</span>
+      </button>
 
-        <Suspense fallback={<SceneFallback id="chapter-05" />}>
-          <Chapter05Gallery />
-        </Suspense>
+      {stage !== 'film' && (
+        <Opening
+          stage={stage}
+          onOpenEnvelope={() => {
+            if (stage === 'sealed') {
+              playTrack('intro');
+              setStage('opening');
+            }
+          }}
+          onStartFilm={handleStartFilm}
+          onCloseLetter={handleReplay}
+        />
+      )}
 
-        <Suspense fallback={<SceneFallback id="chapter-05-video" />}>
-          <Chapter05bVideoMemory />
-        </Suspense>
-
-        <Suspense fallback={<SceneFallback id="chapter-06" />}>
-          <Chapter06Surprise />
-        </Suspense>
-
-        <Suspense fallback={<SceneFallback id="chapter-07" nocturnal />}>
-          <Chapter07BirthdayWish />
-        </Suspense>
-
-        <Suspense fallback={<SceneFallback id="chapter-08" nocturnal />}>
-          <Chapter08FinalLetter />
-          <RefreshTriggerOnReady />
-        </Suspense>
-      </main>
+      {stage === 'film' && (
+        <div
+          ref={scrollerRef}
+          onScroll={handleScroll}
+          onWheel={() => {
+            if (autoPlay) setAutoPlay(false);
+          }}
+          onTouchStart={() => {
+            if (autoPlay) setAutoPlay(false);
+          }}
+          className="fixed inset-0 z-40 overflow-y-auto overflow-x-hidden bg-[#0D1020] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <div style={{ height: `${STORY_CHAPTERS.length * 100}vh` }} className="relative w-full">
+            <div className="sticky top-0 w-full h-[100dvh] overflow-hidden">
+              <WorldCanvas
+                progress={smoothProgress}
+                pointerX={pointerX}
+                pointerY={pointerY}
+                activeChapterIndex={activeIndex}
+                onChapterChange={setActiveIndex}
+              />
+              <FilmHud
+                chapters={STORY_CHAPTERS}
+                activeIndex={activeIndex}
+                progress={smoothProgress}
+                autoPlay={autoPlay}
+                onToggleAuto={() => setAutoPlay((p) => !p)}
+                onJumpTo={jumpToChapter}
+                onReplay={handleReplay}
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

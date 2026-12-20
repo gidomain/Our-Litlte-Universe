@@ -14,8 +14,8 @@ export default defineConfig({
               test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
             },
             {
-              name: 'vendor-gsap',
-              test: /node_modules[\\/]gsap[\\/]/,
+              name: 'vendor-three',
+              test: /node_modules[\\/]three[\\/]/,
             },
             {
               name: 'vendor-motion',
