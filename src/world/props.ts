@@ -83,9 +83,11 @@ export function buildProps(scene: THREE.Scene, chapters: StoryChapter[]): PropsR
     chapterGroups.push(g);
   });
 
-  // Preload first 2 chapters immediately for crisp initial frame
-  preloadChapter(0);
-  preloadChapter(1);
+  // Preload all chapters upfront (optimized WebP assets are ~3.8 MB total)
+  // so props never pop in or delay when scrolling/jumping between chapters.
+  for (let i = 0; i < chapters.length; i++) {
+    preloadChapter(i);
+  }
 
   const update = (elapsed: number, activeChapterIndex: number, _camera: THREE.PerspectiveCamera) => {
     // Lazy load nearby chapters only (N-1 .. N+1)

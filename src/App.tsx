@@ -72,6 +72,23 @@ export default function App() {
     [pointerX, pointerY]
   );
 
+  // Warm browser cache with all lightweight WebP scene assets while user reads envelope/letter
+  useEffect(() => {
+    const urls = new Set<string>();
+    STORY_CHAPTERS.forEach((ch) => {
+      urls.add(ch.backdrop);
+      urls.add(ch.couplePortrait);
+      if (ch.soloLeft) urls.add(ch.soloLeft);
+      if (ch.soloRight) urls.add(ch.soloRight);
+      ch.props.forEach((p) => urls.add(p.src));
+    });
+    urls.forEach((src) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+    });
+  }, []);
+
   // Envelope sealed -> opening -> letter transition
   useEffect(() => {
     if (stage !== 'opening') return;

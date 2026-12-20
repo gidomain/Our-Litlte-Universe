@@ -262,12 +262,12 @@ export function Opening({
                 background:
                   'radial-gradient(ellipse at 20% 10%, #FFFDFA 0%, #FDF6EE 58%, #F6E9DE 100%)',
               }}
-              className="relative w-full max-w-xl max-h-[90dvh] overflow-y-auto rounded-[18px] border border-[#E2C9AE]/80 shadow-[0_24px_60px_rgba(62,40,68,0.26),0_2px_0_rgba(255,255,255,0.8)_inset] px-6 sm:px-11 py-8 sm:py-10 text-center"
+              className="relative w-full max-w-xl max-h-[92dvh] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden rounded-[18px] border border-[#E2C9AE]/80 shadow-[0_24px_60px_rgba(62,40,68,0.26),0_2px_0_rgba(255,255,255,0.8)_inset] px-6 sm:px-9 py-5 sm:py-7 text-center"
             >
               {/* Delicate inner stationery hairline */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-3 rounded-[12px] border border-[#DFC4A6]/55"
+                className="pointer-events-none absolute inset-2.5 rounded-[12px] border border-[#DFC4A6]/55"
               />
 
               {/* Subtle close button */}
@@ -275,25 +275,25 @@ export function Opening({
                 type="button"
                 onClick={onCloseLetter}
                 aria-label="Tutup surat"
-                className="absolute top-4 right-4 z-10 p-2 rounded-full text-[#8B6F7E] hover:bg-[#EFE0D4]/70 cursor-pointer transition-colors"
+                className="absolute top-3.5 right-3.5 z-10 p-2 rounded-full text-[#8B6F7E] hover:bg-[#EFE0D4]/70 cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
 
-              <Sparkles className="relative w-4 h-4 text-[#C9966B] mx-auto mb-2" />
-              <p className="relative text-[10px] sm:text-[11px] font-medium tracking-[0.26em] uppercase text-[#9A7459] mb-2">
+              <Sparkles className="relative w-4 h-4 text-[#C9966B] mx-auto mb-1" />
+              <p className="relative text-[10px] sm:text-[11px] font-medium tracking-[0.26em] uppercase text-[#9A7459] mb-1">
                 22 Desember 2026 · Surat Pribadi
               </p>
               <h2
                 id="letter-title"
-                className="relative font-display font-medium text-3xl sm:text-4xl text-[#52344B] mb-1"
+                className="relative font-display font-medium text-2xl sm:text-4xl text-[#52344B] mb-0.5"
               >
                 Untuk Cina, dari Juan.
               </h2>
               <svg
                 viewBox="0 0 180 12"
                 aria-hidden="true"
-                className="relative mx-auto mb-5 w-32 h-3 text-[#D5A377]"
+                className="relative mx-auto mb-3.5 w-32 h-3 text-[#D5A377]"
               >
                 <motion.path
                   d="M8 7 Q 90 1 172 7"
@@ -307,7 +307,7 @@ export function Opening({
                 />
               </svg>
 
-              <div className="relative space-y-3.5 text-sm sm:text-[15.5px] leading-[1.78] text-[#55424F] font-body">
+              <div className="relative space-y-2.5 text-[13.5px] sm:text-[14.5px] leading-[1.62] text-[#55424F] font-body">
                 <p>
                   Selamat ulang tahun yang ke-21, Cina. Tak terasa waktu sudah membawa kita
                   berjalan lebih dari setahun, hingga akhirnya hari ulang tahunmu yang kedua
@@ -326,14 +326,14 @@ export function Opening({
                 </p>
               </div>
 
-              <div className="relative mt-6">
+              <div className="relative mt-4">
                 <p className="font-script text-2xl sm:text-3xl text-[#B9627B] leading-tight">
                   Dari Juan, sayang kamu.
                 </p>
                 <svg
                   viewBox="0 0 160 18"
                   aria-hidden="true"
-                  className="mx-auto mt-0.5 w-36 h-4 text-[#D59BA9]"
+                  className="mx-auto mt-0.5 w-36 h-3.5 text-[#D59BA9]"
                 >
                   <motion.path
                     d="M14 9 C 48 16, 112 2, 146 10"
@@ -348,11 +348,11 @@ export function Opening({
                 </svg>
               </div>
 
-              <div className="relative mt-7 flex flex-wrap items-center justify-center gap-3">
+              <div className="relative mt-5 flex flex-wrap items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={onStartFilm}
-                  className="inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-white bg-gradient-to-r from-[#2EAAB9] to-[#4EC8C6] shadow-[0_10px_24px_rgba(46,170,185,0.34)] hover:scale-[1.03] transition-transform cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-white bg-gradient-to-r from-[#2EAAB9] to-[#4EC8C6] shadow-[0_10px_24px_rgba(46,170,185,0.34)] hover:scale-[1.03] transition-transform cursor-pointer"
                 >
                   <Play className="w-4 h-4 fill-white" />
                   Masuk ke Dunia Kita
@@ -360,7 +360,7 @@ export function Opening({
                 <button
                   type="button"
                   onClick={onCloseLetter}
-                  className="inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-xs font-medium text-[#735A67] bg-[#F2E5DA] hover:bg-[#EAD8C9] cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-medium text-[#735A67] bg-[#F2E5DA] hover:bg-[#EAD8C9] cursor-pointer transition-colors"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Tutup Amplop
