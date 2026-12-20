@@ -37,10 +37,10 @@ export interface StoryChapter {
 export const STORY_CHAPTERS: StoryChapter[] = [
   {
     id: 'ch-chibi',
-    label: 'BAB 01 · AWAL DI ROBLOX',
-    title: 'Semua Bermula di Velrosa',
+    label: 'BAB 01 · PERTEMUAN',
+    title: 'Kamu inget ga? Semua Bermula di Velrosa',
     story:
-      'Lucu ya kalau diingat lagi. Awalnya kita cuma ketemu di Velrosa, main Roblox bareng sambil ketawa-ketawa nggak jelas. Nggak ada yang nyangka, dari obrolan ringan malam itu, namamu justru pelan-pelan jadi orang yang paling aku cari setiap hari.',
+      'Lucu ya kalau diingat lagi. Awalnya kita cuma ketemu di map salon terus join caln yg kamu buat masuk Discordnya Velrosa, main Roblox bareng sambil ketawa-ketawa nggak jelas. Nggak ada yang nyangka, dari obrolan ringan malam itu, namamu justru pelan-pelan jadi orang yang paling aku cari setiap hari.',
     tone: 'dark',
     backdrop: BACKDROP_ASSETS.aerial,
     station: [0, 0, 0],
@@ -62,8 +62,8 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   },
   {
     id: 'ch-bear',
-    label: 'BAB 02 · SETAHUN LEBIH',
-    title: 'Bawel, Yapping, dan Manja',
+    label: 'BAB 02 · GA KERASA KAN SAYANG TAU TAU UDAH SETAHUN LEBIH HEHE',
+    title: 'Kamu Bawel, Kamu Tukang Yapping, Kamu Tukang Rusuh dan Manja',
     story:
       'Sudah lebih dari setahun, dan jujur aku masih suka senyum sendiri tiap inget kebiasaanmu. Bawelmu, yapping yang nggak ada remnya, sikap manjamu, sampai gerakan tambahan kamu yang absurd tapi entah kenapa selalu bikin hari yang berat terasa ringan.',
     tone: 'light',
@@ -87,7 +87,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   },
   {
     id: 'ch-manga',
-    label: 'BAB 03 · OBROLAN PANJANG',
+    label: 'BAB 03 · KARENA ITU KAMU',
     title: 'Pelan-Pelan Menjadi Kita',
     story:
       'Dulu cuma nemenin main biar nggak sepi. Sekarang rasanya aneh banget kalau sehari nggak dengar cerita kamu. Di balik cerewetnya, kamu selalu punya cara halus buat bikin aku merasa didengar, ditenangkan, dan pulang.',
@@ -111,8 +111,8 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   },
   {
     id: 'ch-gothic',
-    label: 'BAB 04 · SOAL JARAK',
-    title: 'Di Antara Call Suara & Chat',
+    label: 'BAB 04 · LDR',
+    title: 'Suka Bete Sama Kamu',
     story:
       'Kadang ada malam yang bikin dada agak sesak juga. LDR itu nggak selalu gampang, apalagi selama ini kita cuma bisa saling nemuin lewat call suara sama chat. Aku kangen banget rasanya bisa ketemu langsung, ngobrol lewat video call, atau sesimpel dikirimin pap dari kamu.',
     tone: 'dark',
@@ -135,8 +135,8 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   },
   {
     id: 'ch-angel-demon',
-    label: 'BAB 05 · BERBEDA TAPI SERASI',
-    title: 'Saling Melengkapi',
+    label: 'BAB 05 · SALING MELENGKAPI',
+    title: 'Kamu Selalu Ikutin Gaya Aku',
     story:
       'Kita emang nggak selalu sama. Kadang beda pendapat, kadang sifatnya bertolak belakang. Tapi anehnya, justru di situ letak nyamannya. Dua orang yang beda warna, tapi tiap kali ditanya mau jalan sama siapa, jawabannya tetap sama.',
     tone: 'dark',
@@ -159,7 +159,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   },
   {
     id: 'ch-batik',
-    label: 'BAB 06 · DOA DI UMUR 21',
+    label: 'BAB 06 · DOA UNTUK MU',
     title: 'Makin Dewasa & Menghargai',
     story:
       'Di umur 21 ini, aku cuma pengin kamu baik-baik saja di mana pun kamu berada. Semoga kamu tumbuh makin dewasa, makin kuat kalau lagi capek, dan bisa lebih menghargai hal-hal kecil yang pelan-pelan selalu ada buatmu.',
@@ -235,7 +235,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     label: '22 · 12 · 2026 · PENUTUP',
     title: 'Selamat Ulang Tahun ke-21, Cina',
     story:
-      'Terima kasih ya sudah bertahan sejauh ini, buat semua tawa, semua yapping malam, dan semua rindu yang kita simpan bareng. Sehat selalu, bahagia terus, dan jangan berubah jadi orang lain. Tetap jadi Cina yang aku sayang.',
+      'Terima kasih ya sudah bertahan sejauh ini, buat semua tawa, semua yapping malam, dan semua rindu yang kita simpan bareng. Sehat selalu, bahagia terus, dan jangan berubah jadi orang lain. Tetap jadi Cina yang aku sayang. maafin aku yah aku akhir-akhir ini sibuk ngoding sebenernya aku lagi buat hadiah dunia ini buat kamu mekanya aku ngodingnya serius bgt ga mau di ganggu sama kamu ,karena semua itu aku nyiapin website ini buat kamuuu sayangkuuu Mwahhhhh ❤️',
     tone: 'light',
     backdrop: BACKDROP_ASSETS.clouds,
     station: [0, 0, -112],
